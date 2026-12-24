@@ -1,6 +1,6 @@
 # Phase 4: Pipelined RISC8 CPU with UART, from RTL to a Signed Off Sky130 Layout
 
-![RTL](https://img.shields.io/badge/RTL-Verilog%202001-blue)
+![RTL](https://img.shields.io/badge/RTL-Verilog%20-blue)
 ![PDK](https://img.shields.io/badge/PDK-SkyWater%20sky130A-blue)
 ![Flow](https://img.shields.io/badge/flow-LibreLane%203.0.17-blue)
 ![Clock](https://img.shields.io/badge/clock-200%20MHz-blue)

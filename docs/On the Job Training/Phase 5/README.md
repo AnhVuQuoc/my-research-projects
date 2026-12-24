@@ -1,6 +1,6 @@
 # Phase 5: An 8 bit RISC SoC on an AXI4-Lite Bus, from RTL to GDSII and the PYNQ-Z2
 
-![RTL](https://img.shields.io/badge/RTL-Verilog%202001-blue)
+![RTL](https://img.shields.io/badge/RTL-Verilog%20-blue)
 ![Bus](https://img.shields.io/badge/bus-AXI4--Lite%20%2B%20APB-blue)
 ![PDK](https://img.shields.io/badge/PDK-SkyWater%20sky130A-blue)
 ![Flow](https://img.shields.io/badge/flow-LibreLane%203.0.17-blue)

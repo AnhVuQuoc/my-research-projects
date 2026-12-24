@@ -1,0 +1,10 @@
+python3 scripts/fanout_check.py runs/run_r3_o85
+runs/run_r3_o85: 51 max fanout violations (limit 10)
+  clock tree buffers :  45  (largest fanout 14)
+  data nets          :   6
+      _7941_/Q                       fanout 11  = 10 logic + 1 antenna diode
+      fanout151/X                    fanout 11  = 10 logic + 1 antenna diode
+      fanout190/X                    fanout 11  = 11 logic + 0 antenna diode
+      fanout558/X                    fanout 11  = 10 logic + 1 antenna diode
+      fanout582/X                    fanout 11  = 10 logic + 1 antenna diode
+      fanout77/X                     fanout 11  = 10 logic + 1 antenna diode

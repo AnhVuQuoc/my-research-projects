@@ -1,0 +1,13 @@
+[692098254] uart_tx line 1: "P5 OK!"
+[1386578254] uart_tx line 2: "A0=077"
+[1388903000] gpio_out = 77 (expected 77 +- 0)
+[1403960000] pwm_out: 256 clocks high, 768 low (duty 25 %)
+[2122568254] uart_tx line 3: "A0=193"
+[2185160000] gpio_out = 193 (expected 193 +- 0)
+[2585160000] no line for a 1 LSB change (dead band)
+[2585160000] gpio_out = 194 (expected 194 +- 0)
+[2671960000] uart_rx <- 0x80
+[2694200000] pwm_out: 512 clocks high, 512 low (duty 50 %)
+UART: 3 lines
+PASS: tb_soc, P5 SoC system test (Vu Quoc Anh, SE203519)
+tb/tb_soc.v:430: $finish called at 2694200000 (1ps)

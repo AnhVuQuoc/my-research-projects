@@ -1,0 +1,41 @@
+Clock arrival per branch, run_r33, tt corner, RC nom (ns, SPEF, propagated clock)
+branch                      sinks      min      max   spread
+CPU, gated clock              255    0.888    0.932    0.044
+root clock (no ICG)           761    0.745    0.808    0.062
+ICG cells (CLK pin)             1    0.215    0.215    0.000
+
+Flip-flop to flip-flop skew (max - min arrival): 0.187 ns
+  earliest _7870_/CLK 0.745, latest _7615_/CLK 0.932
+(an upper bound: the real skew of a timing path is between its two flip-flops only)
+Local skew (capture minus launch, worst setup and hold path of each endpoint, 3112 pairs): largest |skew| 0.157 ns
+  _8216_/CLK -> _7615_/CLK, range -0.051 to 0.157 ns
+ICG gating check u_soc.u_cg.u_icg/GATE: setup slack 5.730 ns, hold slack 1.273 ns
+
+Clock arrival per branch, run_r33, tt corner, RC min (ns, SPEF, propagated clock)
+branch                      sinks      min      max   spread
+CPU, gated clock              255    0.876    0.915    0.039
+root clock (no ICG)           761    0.724    0.777    0.053
+ICG cells (CLK pin)             1    0.213    0.213    0.000
+
+Flip-flop to flip-flop skew (max - min arrival): 0.191 ns
+  earliest _7870_/CLK 0.724, latest _7615_/CLK 0.915
+(an upper bound: the real skew of a timing path is between its two flip-flops only)
+Local skew (capture minus launch, worst setup and hold path of each endpoint, 3112 pairs): largest |skew| 0.164 ns
+  _7344_/CLK -> _7615_/CLK, range -0.043 to 0.164 ns
+ICG gating check u_soc.u_cg.u_icg/GATE: setup slack 5.827 ns, hold slack 1.242 ns
+
+Clock arrival per branch, run_r33, tt corner, RC max (ns, SPEF, propagated clock)
+branch                      sinks      min      max   spread
+CPU, gated clock              255    0.907    0.956    0.049
+root clock (no ICG)           761    0.775    0.849    0.074
+ICG cells (CLK pin)             1    0.221    0.221    0.000
+
+Flip-flop to flip-flop skew (max - min arrival): 0.181 ns
+  earliest _7870_/CLK 0.775, latest _7615_/CLK 0.956
+(an upper bound: the real skew of a timing path is between its two flip-flops only)
+Local skew (capture minus launch, worst setup and hold path of each endpoint, 3112 pairs): largest |skew| 0.149 ns
+  _7617_/CLK -> _7536_/CLK, range -0.149 to 0.140 ns
+ICG gating check u_soc.u_cg.u_icg/GATE: setup slack 5.621 ns, hold slack 1.306 ns
+
+Worst over 3 RC corner(s): flip-flop to flip-flop skew  ns, local skew n/a ns
+(information: the P4 target was 0.100 ns at tt; P5 grades setup and hold slack instead, patch 15)

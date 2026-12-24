@@ -1,0 +1,114 @@
+[*] GTKWave save file, Phase 5 RISC8 AXI4-Lite SoC Rev 2 (Vu Quoc Anh, SE203519)
+[*] Experiments E0..E3, E5 (sim/exp/*.vcd): boot transfers, 150 .. 1,000 ns
+[timestart] 150000
+[size] 1600 1000
+[pos] -1 -1
+*-11.000000 150000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 220
+[signals_width] 330
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@800200
+-A. CPU: progress and lost clocks (E1, E3: stall; E2, E5: freeze; E4: sleep)
+@28
+tb_soc.dut.u_soc.clk
+@28
+tb_soc.dut.u_soc.cpu_clk
+@22
+tb_soc.dut.u_soc.u_cpu.pc_out[7:0]
+@28
+tb_soc.dut.u_soc.dbg_retire
+@28
+tb_soc.dut.u_soc.dbg_stall
+@28
+tb_soc.dut.u_soc.dbg_flush
+@28
+tb_soc.dut.u_soc.dbg_freeze
+@28
+tb_soc.dut.u_soc.dbg_sleep
+@28
+tb_soc.dut.u_soc.u_cpu.irq_take
+@1000200
+-A. CPU: progress and lost clocks (E1, E3: stall; E2, E5: freeze; E4: sleep)
+@800200
+-B. CPU data port (one LD / ST = dreq ... ddone)
+@28
+tb_soc.dut.u_soc.dreq
+@28
+tb_soc.dut.u_soc.dwe
+@22
+tb_soc.dut.u_soc.daddr[7:0]
+@22
+tb_soc.dut.u_soc.drdata[7:0]
+@28
+tb_soc.dut.u_soc.ddone
+@28
+tb_soc.dut.u_soc.u_cpu.freeze
+@1000200
+-B. CPU data port (one LD / ST = dreq ... ddone)
+@800200
+-C. AXI master (E5: done one clock after RVALID / BVALID)
+@28
+tb_soc.dut.u_soc.awvalid
+@28
+tb_soc.dut.u_soc.awready
+@28
+tb_soc.dut.u_soc.wvalid
+@28
+tb_soc.dut.u_soc.bvalid
+@28
+tb_soc.dut.u_soc.arvalid
+@28
+tb_soc.dut.u_soc.arready
+@28
+tb_soc.dut.u_soc.rvalid
+@22
+tb_soc.dut.u_soc.rdata[31:0]
+@1000200
+-C. AXI master (E5: done one clock after RVALID / BVALID)
+@800200
+-D. slave ports, bit 1 = Timer/ADC (E2b: AWREADY / ARREADY 2 clocks late)
+@22
+tb_soc.dut.u_soc.x_awvalid[2:0]
+@22
+tb_soc.dut.u_soc.x_awready[2:0]
+@22
+tb_soc.dut.u_soc.x_arvalid[2:0]
+@22
+tb_soc.dut.u_soc.x_arready[2:0]
+@22
+tb_soc.dut.u_soc.x_rvalid[2:0]
+@1000200
+-D. slave ports, bit 1 = Timer/ADC (E2b: AWREADY / ARREADY 2 clocks late)
+@800200
+-E. APB to the UART (E2a: PREADY 2 clocks late; E4 poll: STATUS read in a loop)
+@22
+tb_soc.dut.u_soc.u_bridge.state[1:0]
+@22
+tb_soc.dut.u_soc.paddr[31:0]
+@28
+tb_soc.dut.u_soc.pwrite
+@28
+tb_soc.dut.u_soc.psel_uart
+@28
+tb_soc.dut.u_soc.penable
+@28
+tb_soc.dut.u_soc.pready_uart
+@22
+tb_soc.dut.u_soc.pwdata[31:0]
+@28
+tb_soc.dut.u_soc.irq_uart
+@28
+tb_soc.dut.u_soc.irq_out
+@1000200
+-E. APB to the UART (E2a: PREADY 2 clocks late; E4 poll: STATUS read in a loop)
+@800200
+-F. pins
+@28
+tb_soc.uart_tx
+@22
+tb_soc.gpio_out[7:0]
+@1000200
+-F. pins
+[pattern_trace] 1
+[pattern_trace] 0

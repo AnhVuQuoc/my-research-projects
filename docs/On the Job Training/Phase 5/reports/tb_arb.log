@@ -1,0 +1,7 @@
+ARB m0    check: 269 writes, 331 reads, 0 SLVERR, 0 DECERR, 4596 busy clocks (7.6 per transfer), 0 protocol errors
+ARB m1    check: 282 writes, 318 reads, 0 SLVERR, 0 DECERR, 4589 busy clocks (7.6 per transfer), 0 protocol errors
+ARB s     check: 551 writes, 649 reads, 0 SLVERR, 0 DECERR, 5141 busy clocks (4.2 per transfer), 0 protocol errors
+M0: 269 writes, 331 reads, max address wait 20 clocks | M1: 282 writes, 318 reads, max address wait 17 clocks
+Grants: 551 write, 649 read; decisions with both masters asking: 11 write, 21 read; fairness errors 0
+PASS: tb_arb, 2 random masters through axil_arbiter (Vu Quoc Anh, SE203519)
+tb/tb_arb.v:165: $finish called at 53165000 (1ps)

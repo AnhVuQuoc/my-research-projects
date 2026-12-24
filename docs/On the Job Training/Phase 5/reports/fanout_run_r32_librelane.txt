@@ -1,0 +1,7 @@
+python3 scripts/fanout_check.py runs/run_r32
+runs/run_r32: 4 max fanout violations (limit 10)
+  clock tree buffers :   1  (largest fanout 16)
+  data nets          :   3
+      _7597_/Q                       fanout 11  = 10 logic + 1 antenna diode
+      place1040/X                    fanout 11  = 10 logic + 1 antenna diode
+      place1085/X                    fanout 11  = 10 logic + 1 antenna diode

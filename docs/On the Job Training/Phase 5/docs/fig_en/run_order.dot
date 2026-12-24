@@ -1,0 +1,21 @@
+digraph ro {   graph [fontname="Inter", fontsize=11, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.05"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+  rankdir=TB; nodesep=0.2; ranksep=0.25; node [fontsize=9.5];
+  s0 [label="Step 0\ncopy the zip to ~, make check_env", fillcolor="#e8eef6"];
+  s1 [label="Step 1  make rom\n(asm → prog_rom.v + firmware.mem)"];
+  s2 [label="Step 2  make sim\n+ GTKWave views"];
+  d2 [label="PASS: tb_soc ?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  s3 [label="Step 3  make unit, regress, exp\n(or make test_all)"];
+  s4 [label="Step 4  make synth sta lec gls"];
+  s5 [label="Step 5  make flow (LibreLane)\nsummary, corners, png"];
+  s6 [label="Step 6  make pynq_sim, cosim, fpga_check"];
+  s7 [label="Step 7  Vivado: build_pynq.tcl\n→ p5_soc.bit + p5_soc.hwh"];
+  s8 [label="Step 8  PYNQ-Z2: Jupyter\np5_demo.ipynb", fillcolor="#e8eef6"];
+  fx [label="read the ERROR line,\nopen GTKWave, fix RTL / asm", fillcolor="#ffffff"];
+  s0 -> s1 -> s2 -> d2;
+  d2 -> fx [label="no"]; fx -> s1;
+  d2 -> s3 [label="yes"];
+  s3 -> s4 -> s5;
+  s3 -> s6 -> s7 -> s8;
+}

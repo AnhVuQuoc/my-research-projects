@@ -1,0 +1,8 @@
+runs/run_r2_base: 71 max fanout violations (limit 10)
+  clock tree buffers :  68  (largest fanout 14)
+  data nets          :   3
+      _7845_/Q                       fanout 15  = 15 logic + 0 antenna diode
+      _7846_/Q                       fanout 14  = 14 logic + 0 antenna diode
+      fanout112/X                    fanout 11  = 10 logic + 1 antenna diode
+max slew violations: 14 (all at the 3 ss corners), max cap violations: 2 (all at the 3 ss corners)
+(LibreLane 3.0.17, student machine)

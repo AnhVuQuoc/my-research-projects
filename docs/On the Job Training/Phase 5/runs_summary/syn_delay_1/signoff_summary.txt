@@ -1,0 +1,20 @@
+
+Signoff summary for runs/syn_delay_1  (timing at 'tt' corners)
+--------------------------------------------------------------
+Setup worst slack (ns)              n/a   target >= 0      ?
+Setup TNS (ns)                      n/a   target = 0       ?
+Hold worst slack (ns)               n/a   target >= 0      ?
+Hold TNS (ns)                       n/a   target = 0       ?
+Clock skew, real (ns)               n/a   target <= 0.100  ?
+Routing DRC errors                  n/a   target = 0       ?
+Magic DRC errors                    n/a   target = 0       ?
+KLayout DRC errors                  n/a   target = 0       ?
+LVS errors                          n/a   target = 0       ?
+Antenna violating nets              n/a   target = 0       ?
+--------------------------------------------------------------
+Instances                          3817
+Core area (um^2)                    n/a
+Utilization                         n/a
+Die box (um)                        n/a
+--------------------------------------------------------------
+SIGNOFF: ALL TARGETS MET

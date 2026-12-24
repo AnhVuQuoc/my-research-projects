@@ -1,0 +1,21 @@
+============================================================================
+ tb_timer8 : prescaler, counter, compare, PWM, one-shot
+ Student: Vu Quoc Anh | Roll number: SE203519
+============================================================================
+PART 1: guide example PRESC = 1, LOAD = 4, CMP = 2 (period 10 clocks)
+  clk | cnt | tick | cmp_pulse | ovf_pulse | pwm_out
+    1 |   0 |  1   |     0     |     0     |    1
+    2 |   1 |  0   |     0     |     0     |    1
+    3 |   1 |  1   |     0     |     0     |    1
+    4 |   2 |  0   |     0     |     0     |    1
+    5 |   2 |  1   |     1     |     0     |    0
+    6 |   3 |  0   |     0     |     0     |    0
+    7 |   3 |  1   |     0     |     0     |    0
+    8 |   4 |  0   |     0     |     0     |    0
+    9 |   4 |  1   |     0     |     1     |    0
+   10 |   0 |  0   |     0     |     0     |    0
+   11 |   0 |  1   |     0     |     0     |    1
+   12 |   1 |  0   |     0     |     0     |    1
+PART 2: 20,000 random clocks, settings changed while running
+  coverage: overflows 2650, compares 700, one-shot stops 909, LOAD = 0 wraps 849, clocks with CMP > LOAD 10078
+PASS: tb_timer8 (Vu Quoc Anh, SE203519) 20047 cycle checks, 0 errors

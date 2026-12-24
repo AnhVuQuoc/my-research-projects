@@ -1,0 +1,39 @@
+g++ -std=c++17 -O2 -o scripts/signoff_summary scripts/signoff_summary.cpp
+./scripts/signoff_summary runs/run_r33 || true
+
+Signoff summary for runs/run_r33  (P5 criteria: all 9 corners, patch 15)
+----------------------------------------------------------------------
+check                                 value worst corner      target 
+----------------------------------------------------------------------
+Setup worst slack (ns)                0.730 max_ss_100C_1v60  >= 0   PASS
+Setup TNS (ns)                        0.000                   = 0    PASS
+Hold worst slack (ns)                 0.135 min_ff_n40C_1v95  >= 0   PASS
+Hold TNS (ns)                         0.000                   = 0    PASS
+Setup slack, 5 % derate (ns)          0.125 max_ss_100C_1v60  >= 0   PASS
+Hold slack, 5 % derate (ns)           0.095 min_ff_n40C_1v95  >= 0   PASS
+Max slew violations                   0.000                   = 0    PASS
+Max cap violations                    0.000                   = 0    PASS
+Max fanout violations (SDC 10)       46.000                   = 0    FAIL
+Routing DRC errors                    0.000                   = 0    PASS
+Magic DRC errors                      0.000                   = 0    PASS
+KLayout DRC errors                    0.000                   = 0    PASS
+LVS errors                            0.000                   = 0    PASS
+Antenna violating nets                0.000                   = 0    PASS
+----------------------------------------------------------------------
+For information (not graded):
+  'tt' corners: setup WNS 4.690 ns, hold WNS 0.239 ns
+  'ss' corners: setup WNS 0.730 ns, hold WNS 0.490 ns
+  'ff' corners: setup WNS 5.761 ns, hold WNS 0.135 ns
+  clock skew 'tt': flip-flop to flip-flop 0.191 ns, local 0.164 ns  (P4 target 0.100 ns at tt, not defined for P5)
+  clock skew 'ss': flip-flop to flip-flop 0.364 ns, local 0.320 ns
+  clock skew 'ff': flip-flop to flip-flop 0.126 ns, local 0.108 ns
+  ICG clock gating check: setup slack 1.152 ns, hold slack 0.790 ns (inside the setup and hold rows)
+  skew.max.rpt worst pair of any check, tt: 0.701 ns, _7631_/CLK -> u_soc.u_cg.u_icg/CLK
+----------------------------------------------------------------------
+Instances                          22217
+Core area (um^2)                   119495
+Utilization                        0.575442
+Die box (um)                       0.0 0.0 357.22 367.94
+----------------------------------------------------------------------
+SIGNOFF: NOT CLEAN - fix the FAIL lines
+GDSII: runs/run_r33/final/gds/risc8_soc_top.gds

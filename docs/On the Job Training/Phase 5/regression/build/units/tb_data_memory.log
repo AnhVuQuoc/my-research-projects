@@ -1,0 +1,22 @@
+============================================================================
+ tb_data_memory : self-checking testbench for module data_memory
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cycles (row t = rising edge; before = t-1 ns, after = t+5 ns)
+  time | address | wdata | mem_we | before | after | expected | chk  | note
+     20 |   00    |  00   |   0    |  00   |  00   |  00 00  | PASS | word 00 starts at 0
+     30 |   80    |  5a   |   1    |  00   |  5a   |  00 5a  | PASS | ST: new value after the edge
+     40 |   80    |  ff   |   0    |  5a   |  5a   |  5a 5a  | PASS | mem_we = 0: no write
+     50 |   ff    |  66   |   1    |  00   |  66   |  00 66  | PASS | last word (255)
+     60 |   80    |  00   |   0    |  5a   |  5a   |  5a 5a  | PASS | LD reads word 80
+     70 |   00    |  b4   |   1    |  00   |  b4   |  00 b4  | PASS | write word 00
+     80 |   80    |  01   |   1    |  5a   |  01   |  5a 01  | PASS | overwrite word 80
+     90 |   ff    |  00   |   0    |  66   |  66   |  66 66  | PASS | word FF kept its value
+
+PART 2: all 256 words start at 0 (fresh instance), then 4000 random cycles
+  256 initial words + 4000 random cycles compared
+
+============================================================================
+PASS: tb_data_memory (Vu Quoc Anh, SE203519) 8 directed + 4256 random checks, 0 errors

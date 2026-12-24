@@ -1,0 +1,9 @@
+runs/run_r3: 55 max fanout violations (limit 10)
+  clock tree buffers :  49  (largest fanout 25)
+  data nets          :   6
+      fanout112/X                    fanout 12  = 9 logic + 3 antenna diode
+      _7529_/Q                       fanout 11  = 10 logic + 1 antenna diode
+      _7530_/Q                       fanout 11  = 10 logic + 1 antenna diode
+      _7531_/Q                       fanout 11  = 10 logic + 1 antenna diode
+      _7532_/Q                       fanout 11  = 10 logic + 1 antenna diode
+      fanout113/X                    fanout 11  = 10 logic + 1 antenna diode

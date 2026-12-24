@@ -1,0 +1,6 @@
+DIV = 0 (effective 2): 256 codes, conversion 36 clocks (expected 36)
+DIV = 1 (effective 2): 256 codes, conversion 36 clocks (expected 36)
+DIV = 2 (effective 2): 256 codes, conversion 36 clocks (expected 36)
+DIV = 7 (effective 7): 256 codes, conversion 96 clocks (expected 96)
+PASS: tb_sar_sync, SAR with comparator synchronizer (Vu Quoc Anh, SE203519)
+tb/tb_sar_sync.v:60: $finish called at 542735000 (1ps)

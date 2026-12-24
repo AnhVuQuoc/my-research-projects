@@ -1,0 +1,51 @@
+runs/run_r33: 46 max fanout violations (limit 10, SDC set_max_fanout)
+  data        :   5  largest fanout 11, 5 would pass without their antenna diodes
+  clock root  :   1  largest fanout 16, 0 would pass without their antenna diodes
+  clock leaf  :  40  largest fanout 14, 1 would pass without their antenna diodes
+  pin                                   cell        fanout  logic  diode  kind
+  _4228_/X                              or2_2           11     10      1  data
+  _7297_/Q                              dfrtp_2         11     10      1  data
+  _7597_/Q                              dfrtp_2         11     10      1  data
+  _7844_/Q                              dfrtp_2         11     10      1  data
+  place1235/X                           buf_6           11     10      1  data
+  clkbuf_0_clk_regs/X                   clkbuf_16       16     16      0  clock root
+  clkbuf_leaf_72_clk_regs/X             clkbuf_8        14     14      0  clock leaf
+  clkbuf_leaf_15_clk_regs/X             clkbuf_8        13     13      0  clock leaf
+  clkbuf_leaf_22_u_soc.cpu_clk/X        clkbuf_8        13     13      0  clock leaf
+  clkbuf_leaf_36_clk_regs/X             clkbuf_8        13     13      0  clock leaf
+  clkbuf_leaf_38_clk_regs/X             clkbuf_8        13     13      0  clock leaf
+  clkbuf_leaf_40_clk_regs/X             clkbuf_8        13     13      0  clock leaf
+  clkbuf_leaf_65_clk_regs/X             clkbuf_8        13     13      0  clock leaf
+  clkbuf_leaf_18_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_19_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_21_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_21_u_soc.cpu_clk/X        clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_23_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_23_u_soc.cpu_clk/X        clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_24_u_soc.cpu_clk/X        clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_28_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_32_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_33_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_34_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_35_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_43_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_44_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_45_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_48_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_49_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_61_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_67_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_69_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_74_clk_regs/X             clkbuf_8        12     12      0  clock leaf
+  clkbuf_leaf_0_clk_regs/X              clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_0_u_soc.cpu_clk/X         clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_10_clk_regs/X             clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_16_u_soc.cpu_clk/X        clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_19_u_soc.cpu_clk/X        clkbuf_8        11     10      1  clock leaf
+  clkbuf_leaf_20_clk_regs/X             clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_37_clk_regs/X             clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_47_clk_regs/X             clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_59_clk_regs/X             clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_66_clk_regs/X             clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_6_u_soc.cpu_clk/X         clkbuf_8        11     11      0  clock leaf
+  clkbuf_leaf_71_clk_regs/X             clkbuf_8        11     11      0  clock leaf

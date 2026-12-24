@@ -1,0 +1,20 @@
+============================================================================
+ tb_mux2 : self-checking testbench for module mux2
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cases (row t: applied at t, sampled at t + 5 ns)
+  time | d0  | d1  | sel | y   | exp  | chk  | note
+     10 |  12 |  ab |  0  |  12 |  12  | PASS | sel 0 picks d0 (PC + 1)
+     20 |  12 |  ab |  1  |  ab |  ab  | PASS | sel 1 picks d1 (target)
+     30 |  00 |  ff |  0  |  00 |  00  | PASS | all zeros pass
+     40 |  00 |  ff |  1  |  ff |  ff  | PASS | all ones pass
+     50 |  5a |  5a |  0  |  5a |  5a  | PASS | equal inputs, sel 0
+     60 |  5a |  5a |  1  |  5a |  5a  | PASS | equal inputs, sel 1
+
+PART 2: exhaustive check (131072 cases)
+  131072 exhaustive cases compared
+
+============================================================================
+PASS: tb_mux2 (Vu Quoc Anh, SE203519) 6 directed + 131072 exhaustive checks, 0 errors

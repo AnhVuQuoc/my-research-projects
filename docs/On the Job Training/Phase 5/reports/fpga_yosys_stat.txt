@@ -1,0 +1,35 @@
+
+44. Printing statistics.
+
+=== $paramod$dfcc41a3ae03340bac64c5b8dfc9648d52ef6305\p5_pynq_core ===
+
+   Number of wires:               4116
+   Number of wire bits:          14454
+   Number of public wires:         962
+   Number of public wire bits:    6573
+   Number of ports:                 34
+   Number of port bits:            134
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5726
+     $scopeinfo                     48
+     BUFG                            1
+     CARRY4                        175
+     FDCE                         1124
+     FDPE                           60
+     FDRE                          329
+     IBUF                           80
+     INV                          1470
+     LUT1                           29
+     LUT2                          463
+     LUT3                          396
+     LUT4                          394
+     LUT5                          246
+     LUT6                          615
+     MUXF7                         129
+     MUXF8                          31
+     OBUF                           54
+     RAM32M                         10
+     RAM64M                         72
+

@@ -1,0 +1,12 @@
+Setup and hold slack with a 5 % timing derate, run_r33 (ns)
+derate: early 1 minus 5 %, late 1 plus 5 %, cell and net delays, clock and data, SDC uncertainty kept
+corner               setup  setup_d   setup_d_tns    hold   hold_d  hold_d_tns
+nom_tt_025C_1v80      4.796    4.648     0.000    0.244    0.182     0.000
+min_tt_025C_1v80      4.885    4.742     0.000    0.239    0.178     0.000
+max_tt_025C_1v80      4.690    4.537     0.000    0.250    0.183     0.000
+nom_ss_100C_1v60      0.941    0.350     0.000    0.501    0.385     0.000
+min_ss_100C_1v60      1.144    0.566     0.000    0.490    0.376     0.000
+max_ss_100C_1v60      0.730    0.125     0.000    0.512    0.392     0.000
+nom_ff_n40C_1v95      5.830    5.734     0.000    0.139    0.098     0.000
+min_ff_n40C_1v95      5.891    5.798     0.000    0.135    0.095     0.000
+max_ff_n40C_1v95      5.761    5.662     0.000    0.142    0.099     0.000

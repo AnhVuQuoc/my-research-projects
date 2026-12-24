@@ -1,0 +1,1 @@
+21 pin swaps, 0 change the logic, 0 not checked: logic kept

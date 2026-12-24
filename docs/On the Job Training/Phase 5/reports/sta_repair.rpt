@@ -1,0 +1,85 @@
+[INFO ODB-0222] Reading LEF file: /opt/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0223]     Created 14 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /opt/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0222] Reading LEF file: /opt/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /opt/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 437 library cells
+[INFO ODB-0226] Finished LEF file:  /opt/pdk/share/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+Startpoint: _8892_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _7885_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+   Slew   Delay    Time   Description
+----------------------------------------------------------------
+   0.15    0.00    0.00   clock clk (rise edge)
+           0.00    0.00   clock network delay (ideal)
+   0.15    0.00    0.00 ^ _8892_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  18.86   13.42   13.42 ^ _8892_/Q (sky130_fd_sc_hd__dfrtp_1)
+  18.86    0.00   13.42 ^ _7885_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                  13.42   data arrival time
+
+   0.15   10.00   10.00   clock clk (rise edge)
+           0.00   10.00   clock network delay (ideal)
+          -0.25    9.75   clock uncertainty
+           0.00    9.75   clock reconvergence pessimism
+                   9.75 ^ _7885_/CLK (sky130_fd_sc_hd__dfrtp_1)
+          -4.63    5.12   library recovery time
+                   5.12   data required time
+----------------------------------------------------------------
+                   5.12   data required time
+                 -13.42   data arrival time
+----------------------------------------------------------------
+                  -8.31   slack (VIOLATED)
+
+
+Startpoint: _8892_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _8755_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Slew   Delay    Time   Description
+----------------------------------------------------------------
+   0.15    0.00    0.00   clock clk (rise edge)
+           0.00    0.00   clock network delay (ideal)
+   0.15    0.00    0.00 ^ _8892_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  18.86   13.42   13.42 ^ _8892_/Q (sky130_fd_sc_hd__dfrtp_1)
+   2.22    0.70   14.12 v _4118_/Y (sky130_fd_sc_hd__nand2_1)
+   4.68    4.27   18.39 ^ _4129_/Y (sky130_fd_sc_hd__nor3_1)
+   1.34    2.54   20.93 v _5917_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.14    0.66   21.59 v _5940_/X (sky130_fd_sc_hd__or2_0)
+   0.08    0.12   21.71 ^ _5951_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.08    0.06   21.76 v _7729_/Y (sky130_fd_sc_hd__nor2_1)
+   0.11    0.14   21.90 ^ _5408_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.08    0.07   21.97 v _5409_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.08    0.00   21.97 v _8755_/D (sky130_fd_sc_hd__dfxtp_1)
+                  21.97   data arrival time
+
+   0.15   10.00   10.00   clock clk (rise edge)
+           0.00   10.00   clock network delay (ideal)
+          -0.25    9.75   clock uncertainty
+           0.00    9.75   clock reconvergence pessimism
+                   9.75 ^ _8755_/CLK (sky130_fd_sc_hd__dfxtp_1)
+          -0.10    9.65   library setup time
+                   9.65   data required time
+----------------------------------------------------------------
+                   9.65   data required time
+                 -21.97   data arrival time
+----------------------------------------------------------------
+                 -12.32   slack (VIOLATED)
+
+
+[WARNING RSZ-0021] no estimated parasitics. Using wire load models.
+[INFO RSZ-0035] Found 118 fanout violations.
+[INFO RSZ-0038] Inserted 42 buffers in 118 nets.
+[INFO RSZ-0039] Resized 544 instances.
+
+==================== WHY STA BEFORE LAYOUT IS NEGATIVE ====================
+rst_n_sync is driven by _8892_/Q with fanout 683
+A  synthesized netlist                         setup WNS -12.323 ns
+B  reset synchronizer cut out of timing         setup WNS   0.385 ns
+C  after repair_design (buffers, no wires yet)  setup WNS   0.791 ns  hold WNS   0.284 ns
+Judge timing on the routed result (make summary, make corners).

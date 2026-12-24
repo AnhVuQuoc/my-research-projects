@@ -1,0 +1,14 @@
+digraph r {   graph [fontname="Inter", fontsize=11, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.05"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+  rankdir=LR; nodesep=0.2; ranksep=0.25; node [fontsize=9.5];
+  a [label="asm8.py\np5_main.asm →\nprog_rom.v + .mem"];
+  b [label="RTL sim\nIcarus + GTKWave"];
+  c [label="Yosys synth\nsky130_fd_sc_hd\nabc -D 10000"];
+  d [label="OpenSTA\nbefore layout"];
+  e [label="LEC\nRTL = netlist"];
+  f [label="GLS\nnetlist + tb"];
+  g [label="LibreLane /\nOpenLane 2\nfloorplan → GDS"];
+  h [label="Signoff\nSTA 9 corner,\nDRC, LVS"];
+  a -> b -> c -> d; c -> e; c -> f; d -> g -> h;
+}

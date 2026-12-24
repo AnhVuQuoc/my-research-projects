@@ -1,0 +1,2 @@
+ERROR: timeout (deadlock?)
+../tb/tb_xbar.v:333: $finish called at 20000000000 (1ps)

@@ -1,0 +1,22 @@
+sim:      PASS: tb_soc, P5 SoC system test (Vu Quoc Anh, SE203519)
+unit:     PASS: tb_bus, AXI4-Lite + APB fabric (Vu Quoc Anh, SE203519)
+unit:     PASS: tb_bus, AXI4-Lite + APB fabric (Vu Quoc Anh, SE203519)
+unit:     PASS: tb_bus, AXI4-Lite + APB fabric (Vu Quoc Anh, SE203519)
+unit:     PASS: tb_bus, AXI4-Lite + APB fabric (Vu Quoc Anh, SE203519)
+unit:     PASS: tb_sar_sync, SAR with comparator synchronizer (Vu Quoc Anh, SE203519)
+unit:     PASS: tb_xbar, generic AXI4-Lite master on the fabric (Vu Quoc Anh, SE203519)
+unit:     PASS: tb_arb, 2 random masters through axil_arbiter (Vu Quoc Anh, SE203519)
+unit:     PASS: tb_systest, Rev 2 DMA + interrupts + clock gate (Vu Quoc Anh, SE203519)
+regress:  PASS: tb_timer8 (Vu Quoc Anh, SE203519) 20047 cycle checks, 0 errors
+regress:  PASS: tb_sar_adc_ctrl (Vu Quoc Anh, SE203519) 512 directed + 3000 random conversions, 14188 checks, 0 errors
+regress:  PASS: tb_sync_fifo (Vu Quoc Anh, SE203519) 30060 cycle checks, 0 errors
+regress:  PASS: tb_apb_regs8 (Vu Quoc Anh, SE203519) 2041 checks, 0 errors
+regress:  PASS: tb_cpu_if (Vu Quoc Anh, SE203519) 17 checks, 0 errors
+regress:  PASS: tb_irq_unit (Vu Quoc Anh, SE203519) 512 truth-table rows + 20000 random clocks, 20512 checks, 0 errors
+regress:  PASS: tb_cpu (Vu Quoc Anh, SE203519) 115 directed + 52079 lockstep + 25604 invariant checks, 0 errors
+regress:  PASS: tb_cpu_irq (Vu Quoc Anh, SE203519) 400 random programs, 146104 lockstep + 80023 invariant checks, 0 errors
+regress:  PASS: tb_soc (Vu Quoc Anh, SE203519) 25 checks, 0 errors
+regress:  CPU unit tests: 16 PASS
+regress:  RAND_WAIT: PASS: tb_cpu_irq (Vu Quoc Anh, SE203519) 400 random programs, 146190 lockstep + 80241 invariant checks, 0 errors
+pynq_sim: PASS: tb_pynq_core, PYNQ-Z2 block seen from the ARM (Vu Quoc Anh, SE203519)
+cosim:    PASS: test_cosim, Python driver against the RTL (Vu Quoc Anh, SE203519)

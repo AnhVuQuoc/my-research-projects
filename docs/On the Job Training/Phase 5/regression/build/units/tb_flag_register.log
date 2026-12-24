@@ -1,0 +1,21 @@
+============================================================================
+ tb_flag_register : self-checking testbench for module flag_register
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cycles (row t = rising edge, sampled at t + 5 ns)
+  time | rst | zwe cwe | z_in c_in | Z  C | exp  | chk  | note
+     20 |  1  |  0   0  |  1   1  | 0  0 | 0  0 | PASS | reset clears both
+     30 |  0  |  1   0  |  1   1  | 1  0 | 1  0 | PASS | XOR -> 0: Zero only
+     40 |  0  |  1   1  |  0   1  | 0  1 | 0  1 | PASS | ADD 200+100: both
+     50 |  0  |  0   0  |  1   0  | 0  1 | 0  1 | PASS | LDI: no enable, hold
+     60 |  0  |  1   1  |  0   1  | 0  1 | 0  1 | PASS | SHL F0: C = old bit 7
+     70 |  0  |  1   1  |  1   0  | 1  0 | 1  0 | PASS | SUB 77-77: Z = 1, no borrow
+     80 |  1  |  1   1  |  1   1  | 0  0 | 0  0 | PASS | reset wins over enables
+
+PART 2: 2000 random cycles against the reference model
+  2000 random cycles compared
+
+============================================================================
+PASS: tb_flag_register (Vu Quoc Anh, SE203519) 7 directed + 2000 random checks, 0 errors

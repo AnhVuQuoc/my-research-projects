@@ -1,0 +1,5 @@
+[692037131] uart_tx line 1: "P5 OK!"
+ERROR: timeout
+UART: 1 lines
+TEST FAILED: 1 errors
+tb/tb_soc.v:403: $finish called at 3500000000 (1ps)

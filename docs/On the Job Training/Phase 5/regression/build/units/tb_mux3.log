@@ -1,0 +1,19 @@
+============================================================================
+ tb_mux3 : self-checking testbench for module mux3
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cases (row t: applied at t, sampled at t + 5 ns)
+  time | d0  | d1  | d2  | sel | y   | exp  | chk  | note
+     10 |  11 |  22 |  44 |  00  |  11 |  11  | PASS | 00 = FWD_ID, register value
+     20 |  11 |  22 |  44 |  01  |  22 |  22  | PASS | 01 = FWD_WB, wb_data
+     30 |  11 |  22 |  44 |  10  |  44 |  44  | PASS | 10 = FWD_MEM, EX/MEM result
+     40 |  11 |  22 |  44 |  11  |  11 |  11  | PASS | 11 unused, safe default d0
+     50 |  ff |  00 |  a5 |  10  |  a5 |  a5  | PASS | other data, sel 10
+
+PART 2: 100000 random cases
+  100000 random cases compared
+
+============================================================================
+PASS: tb_mux3 (Vu Quoc Anh, SE203519) 5 directed + 100000 random checks, 0 errors

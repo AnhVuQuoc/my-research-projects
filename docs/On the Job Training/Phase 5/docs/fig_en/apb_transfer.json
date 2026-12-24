@@ -1,0 +1,14 @@
+{ "signal": [
+  { "name": "PCLK",    "wave": "p........" },
+  { "name": "PSEL",    "wave": "01..0.1.0" },
+  { "name": "PENABLE", "wave": "0.1.0..10" },
+  { "name": "PWRITE",  "wave": "x1..x.0.x" },
+  { "name": "PADDR",   "wave": "x=..x.=.x", "data": ["0xF0", "0xF4"] },
+  { "name": "PWDATA",  "wave": "x=..x....", "data": ["byte"] },
+  { "name": "PREADY",  "wave": "0..10..10" },
+  { "name": "PRDATA",  "wave": "x......=x", "data": ["STATUS"] },
+  { "name": "phase",     "wave": "x345x.35x", "data": ["SETUP", "ACCESS (wait)", "done", "SETUP", "ACCESS"] }
+],
+  "head": { "text": "APB: SETUP 1 clock, ACCESS lasts until PREADY = 1 (APB_WAIT: 2 more wait clocks)" },
+  "config": { "hscale": 1.5 }
+}

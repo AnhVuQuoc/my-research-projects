@@ -1,0 +1,23 @@
+
+Signoff summary for runs/run_s2_ant  (timing at 'tt' corners)
+--------------------------------------------------------------
+Setup worst slack (ns)            3.880   target >= 0      PASS
+Setup TNS (ns)                    0.000   target = 0       PASS
+Hold worst slack (ns)             0.266   target >= 0      PASS
+Hold TNS (ns)                     0.000   target = 0       PASS
+Clock skew, real (ns)             0.073   target <= 0.100  PASS
+Routing DRC errors                0.000   target = 0       PASS
+Magic DRC errors                  0.000   target = 0       PASS
+KLayout DRC errors                0.000   target = 0       PASS
+LVS errors                        0.000   target = 0       PASS
+Antenna violating nets            1.000   target = 0       FAIL
+--------------------------------------------------------------
+For information, 'ss' corners: setup WNS -1.888 ns, hold WNS 0.623 ns
+--------------------------------------------------------------
+Instances                          6170
+Core area (um^2)                75696.3
+Utilization                    0.677102
+Die box (um)               0.0 0.0 286.975 297.695
+--------------------------------------------------------------
+SIGNOFF: NOT CLEAN - fix the FAIL lines
+GDSII: runs/run_s2_ant/final/gds/risc8_soc_top.gds

@@ -1,0 +1,61 @@
+VCD info: dumpfile tb_soc.vcd opened for output.
+[14755000] uart_tx line 1: "P5 OK!"
+[37495000] uart_tx line 2: "A0=077"
+[38503000] gpio_out = 77 (expected 77 +- 0)
+[52280000] pwm_out: 256 clocks high, 768 low (duty 25 %)
+[93545000] uart_tx line 3: "A0=193"
+[93880000] gpio_out = 193 (expected 193 +- 0)
+[493880000] no line for a 1 LSB change (dead band)
+[493880000] gpio_out = 194 (expected 194 +- 0)
+[523205000] uart_tx line 4: "A1=038"
+[524280000] gpio_out = 38 (expected 38 +- 0)
+[525880000] uart_rx <- 0x80
+[543800000] pwm_out: 512 clocks high, 512 low (duty 50 %)
+[579215000] uart_tx line 5: "A2=071"
+[601605000] uart_tx line 6: "A2=077"
+[632275000] uart_tx line 7: "A2=085"
+[663895000] uart_tx line 8: "A2=092"
+[695335000] uart_tx line 9: "A2=098"
+[726715000] uart_tx line 10: "A2=103"
+[757915000] uart_tx line 11: "A2=107"
+[789055000] uart_tx line 12: "A2=110"
+[820135000] uart_tx line 13: "A2=113"
+[851095000] uart_tx line 14: "A2=115"
+[882055000] uart_tx line 15: "A2=117"
+[923255000] uart_tx line 16: "A2=119"
+[984995000] uart_tx line 17: "A2=121"
+[1067155000] uart_tx line 18: "A2=123"
+[1231235000] uart_tx line 19: "A2=125"
+[1526840000] loopback line "A2=125" (expected 128 +- 4, vrc = 1.622 V)
+[1526840000] gpio_out = 125 (expected 128 +- 4)
+[1528440000] uart_rx <- 0xc0
+[1569635000] uart_tx line 20: "A2=129"
+[1602025000] uart_tx line 21: "A2=140"
+[1634415000] uart_tx line 22: "A2=148"
+[1666705000] uart_tx line 23: "A2=155"
+[1707685000] uart_tx line 24: "A2=163"
+[1749365000] uart_tx line 25: "A2=169"
+[1790985000] uart_tx line 26: "A2=174"
+[1832305000] uart_tx line 27: "A2=177"
+[1873685000] uart_tx line 28: "A2=180"
+[1914885000] uart_tx line 29: "A2=182"
+[1956085000] uart_tx line 30: "A2=184"
+[2007525000] uart_tx line 31: "A2=186"
+[2099925000] uart_tx line 32: "A2=188"
+[2356225000] uart_tx line 33: "A2=190"
+[2511480000] loopback line "A2=190" (expected 192 +- 4, vrc = 2.462 V)
+[2511480000] gpio_out = 190 (expected 192 +- 4)
+[2571480000] bus_err = 1: 2 DECERR (hole at 0x80), 3 SLVERR (write to GPIO IN)
+AXI m     check: 2380 writes, 4079 reads, 3 SLVERR, 2 DECERR, 16088 busy clocks (2.4 per transfer), 0 protocol errors
+AXI ram   check: 1551 writes, 2333 reads, 0 SLVERR, 0 DECERR, 7768 busy clocks (2.0 per transfer), 0 protocol errors
+AXI tadc  check: 246 writes, 742 reads, 0 SLVERR, 0 DECERR, 1976 busy clocks (2.0 per transfer), 0 protocol errors
+AXI apb   check: 583 writes, 1002 reads, 3 SLVERR, 0 DECERR, 6340 busy clocks (4.0 per transfer), 0 protocol errors
+APB       check: 1585 transfers, 3 PSLVERR, 0 wait clocks, 0 protocol errors
+AXI fab   check: 2380 writes, 4079 reads, 3 SLVERR, 2 DECERR, 16088 busy clocks (2.4 per transfer), 0 protocol errors
+Pipeline: 55422 instructions in 257136 cycles, 147020 asleep (WFI) = 57 %
+Active CPI = (cycles - asleep) / instructions = 1.98
+Lost cycles: 16088 bus wait (freeze), 23794 branch/redirect flush, 14331 hazard stall
+Interrupts taken: 491, bus transfers: 6459
+UART: 33 lines
+PASS: tb_soc, P5 SoC system test (Vu Quoc Anh, SE203519)
+tb/tb_soc.v:430: $finish called at 2571480000 (1ps)

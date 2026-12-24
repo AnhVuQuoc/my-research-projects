@@ -1,0 +1,5 @@
+runs/run_r2_base: 61 max fanout violations (limit 10)
+  clock tree buffers :  59  (largest fanout 25)
+  data nets          :   2
+      fanout119/X                    fanout 11  = 10 logic + 1 antenna diode
+      fanout148/X                    fanout 11  = 10 logic + 1 antenna diode

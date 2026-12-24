@@ -1,0 +1,13 @@
+python3 scripts/corner_table.py runs/run_r37 10
+Timing after routing by corner (ns), clock period 10.00 ns (100 MHz)
+corner                setup WNS  setup TNS  hold WNS    skew  Fmax MHz  slew  cap
+nom_tt_025C_1v80          4.572      0.000     0.215   1.142     184.2     0    0
+min_tt_025C_1v80          4.641      0.000     0.208   1.129     186.6     0    0
+max_tt_025C_1v80          4.494      0.000     0.222   1.158     181.6     0    0
+nom_ff_n40C_1v95          5.703      0.000     0.126   0.850     232.7     0    0
+min_ff_n40C_1v95          5.749      0.000     0.121   0.840     235.2     0    0
+max_ff_n40C_1v95          5.646      0.000     0.131   0.862     229.7     0    0
+nom_ss_100C_1v60          1.024      0.000     0.433   1.864     111.4     0    0
+min_ss_100C_1v60          1.214      0.000     0.422   1.842     113.8     0    0
+max_ss_100C_1v60          0.842      0.000     0.445   1.889     109.2     0    0
+(skew column: worst pair of any check, includes the SDC uncertainty and the ICG gating check; flip-flop skew: make skew)

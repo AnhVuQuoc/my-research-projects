@@ -1,0 +1,95 @@
+RESULT tt  T=10.000 setupWNS=-0.565 setupTNS=-6.454 holdWNS=0.114 holdTNS=0.000 Tmin=10.565 Fmax=94.7
+
+---- tt: 10 worst setup endpoints ----
+max_delay/setup group clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+_6343_/D (sky130_fd_sc_hd__dfxtp_1)     9.70   10.27   -0.57 (VIOLATED)
+_6349_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   10.25   -0.56 (VIOLATED)
+_6346_/D (sky130_fd_sc_hd__dfxtp_1)     9.66   10.21   -0.56 (VIOLATED)
+_6348_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   10.22   -0.53 (VIOLATED)
+_6352_/D (sky130_fd_sc_hd__dfxtp_1)     9.66   10.17   -0.52 (VIOLATED)
+_6337_/D (sky130_fd_sc_hd__dfxtp_1)     9.70   10.15   -0.45 (VIOLATED)
+_6339_/D (sky130_fd_sc_hd__dfxtp_1)     9.70   10.12   -0.42 (VIOLATED)
+_6345_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   10.11   -0.42 (VIOLATED)
+_6344_/D (sky130_fd_sc_hd__dfxtp_1)     9.70   10.09   -0.39 (VIOLATED)
+_6342_/D (sky130_fd_sc_hd__dfxtp_1)     9.69   10.08   -0.39 (VIOLATED)
+
+
+---- tt: worst setup path ----
+Startpoint: _5768_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _6343_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout    Slew   Delay    Time   Description
+----------------------------------------------------------------------
+          0.15    0.00    0.00   clock clk (rise edge)
+                  0.00    0.00   clock network delay (ideal)
+          0.15    0.00    0.00 ^ _5768_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     4    0.11    0.39    0.39 ^ _5768_/Q (sky130_fd_sc_hd__dfxtp_1)
+     5    0.09    0.12    0.51 v _4913_/Y (sky130_fd_sc_hd__clkinv_1)
+     2    0.06    0.09    0.60 ^ _5258_/Y (sky130_fd_sc_hd__nand2_1)
+     3    1.84    0.07    0.67 v _5269_/Y (sky130_fd_sc_hd__nand2_1)
+    91    4.24    3.85    4.52 ^ _5280_/Y (sky130_fd_sc_hd__a21oi_1)
+    27    1.10    1.26    5.79 v _5435_/Y (sky130_fd_sc_hd__nor2_1)
+     2    0.33    0.61    6.40 ^ _5668_/Y (sky130_fd_sc_hd__a311oi_1)
+    16    0.35    0.41    6.81 ^ _2875_/X (sky130_fd_sc_hd__a22o_1)
+     6    0.13    0.22    7.03 ^ _5055_/X (sky130_fd_sc_hd__o21a_1)
+    32    3.58    0.42    7.45 v _5056_/Y (sky130_fd_sc_hd__nand2_1)
+    35    1.11    1.74    9.19 ^ _5057_/Y (sky130_fd_sc_hd__clkinv_1)
+    13    0.32    0.40    9.59 v _5218_/Y (sky130_fd_sc_hd__nand2_1)
+     2    0.19    0.28    9.87 ^ _4533_/Y (sky130_fd_sc_hd__o21ai_0)
+     1    0.12    0.09    9.96 v _4708_/Y (sky130_fd_sc_hd__a2111oi_0)
+     1    0.10    0.16   10.12 ^ _4709_/Y (sky130_fd_sc_hd__a21oi_1)
+     1    0.06    0.05   10.17 v _4710_/Y (sky130_fd_sc_hd__nor2_1)
+     1    0.08    0.10   10.27 ^ _4723_/Y (sky130_fd_sc_hd__a21oi_1)
+          0.08    0.00   10.27 ^ _6343_/D (sky130_fd_sc_hd__dfxtp_1)
+                         10.27   data arrival time
+
+          0.15   10.00   10.00   clock clk (rise edge)
+                  0.00   10.00   clock network delay (ideal)
+                 -0.25    9.75   clock uncertainty
+                  0.00    9.75   clock reconvergence pessimism
+                          9.75 ^ _6343_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                 -0.05    9.70   library setup time
+                          9.70   data required time
+----------------------------------------------------------------------
+                          9.70   data required time
+                        -10.27   data arrival time
+----------------------------------------------------------------------
+                         -0.57   slack (VIOLATED)
+
+
+
+---- tt: worst hold path ----
+Startpoint: _5701_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _5702_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _5701_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.34    0.34 ^ _5701_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.00    0.34 ^ _5702_/D (sky130_fd_sc_hd__dfrtp_1)
+           0.34   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.25    0.25   clock uncertainty
+   0.00    0.25   clock reconvergence pessimism
+           0.25 ^ _5702_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.02    0.23   library hold time
+           0.23   data required time
+---------------------------------------------------------
+           0.23   data required time
+          -0.34   data arrival time
+---------------------------------------------------------
+           0.11   slack (MET)
+
+

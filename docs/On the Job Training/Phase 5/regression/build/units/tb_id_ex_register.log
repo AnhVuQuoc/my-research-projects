@@ -1,0 +1,19 @@
+============================================================================
+ tb_id_ex_register : self-checking testbench for module id_ex_register
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cycles (row t = rising edge, sampled at t + 5 ns; outputs packed in port order)
+  time | rst bubble | outputs (hex) | chk  | note
+     20 |  1   0  | 00000000000000000 | PASS | reset: empty slot (all 0)
+     30 |  0   0  | 02d94000a06051650 | PASS | ADD R3,R1,R2 passes
+     40 |  0   1  | 00000000000000000 | PASS | bubble (stall): NOP
+     50 |  0   0  | 8619081000007a640 | PASS | LD R3,[R1] after the stall
+     60 |  1   0  | 00000000000000000 | PASS | reset wins
+
+PART 2: 2000 random cycles against the reference model
+  2000 random cycles compared (rst or bubble -> 0)
+
+============================================================================
+PASS: tb_id_ex_register (Vu Quoc Anh, SE203519) 5 directed + 2000 random checks, 0 errors

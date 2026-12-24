@@ -1,0 +1,23 @@
+
+Signoff summary for runs/run_100mhz  (timing at 'tt' corners)
+--------------------------------------------------------------
+Setup worst slack (ns)            3.860   target >= 0      PASS
+Setup TNS (ns)                    0.000   target = 0       PASS
+Hold worst slack (ns)             0.279   target >= 0      PASS
+Hold TNS (ns)                     0.000   target = 0       PASS
+Clock skew, real (ns)             0.097   target <= 0.100  PASS
+Routing DRC errors                0.000   target = 0       PASS
+Magic DRC errors                  0.000   target = 0       PASS
+KLayout DRC errors                0.000   target = 0       PASS
+LVS errors                        0.000   target = 0       PASS
+Antenna violating nets            2.000   target = 0       FAIL
+--------------------------------------------------------------
+For information, 'ss' corners: setup WNS -1.449 ns, hold WNS 0.676 ns
+--------------------------------------------------------------
+Instances                          5636
+Core area (um^2)                  75570
+Utilization                    0.718617
+Die box (um)               0.0 0.0 286.355 297.075
+--------------------------------------------------------------
+SIGNOFF: NOT CLEAN - fix the FAIL lines
+GDSII: runs/run_100mhz/final/gds/risc8_soc_top.gds

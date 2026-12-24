@@ -1,0 +1,23 @@
+============================================================================
+ tb_forwarding_unit : self-checking testbench for module forwarding_unit
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed situations (row t: applied at t, sampled at t + 5 ns)
+  time | EX ra rb | MEM rd we | WB rd we | sel A sel B | exp A exp B | chk  | note
+     10 | R1 R2 | R3 1 | R4 1 |  00    00  |  00    00  | PASS | no match: both from register file
+     20 | R1 R2 | R1 1 | R4 1 |  10    00  |  10    00  | PASS | A matches MEM (distance 1)
+     30 | R1 R2 | R3 1 | R1 1 |  01    00  |  01    00  | PASS | A matches WB (distance 2)
+     40 | R1 R2 | R1 1 | R1 1 |  10    00  |  10    00  | PASS | A matches both: MEM (newest) wins
+     50 | R1 R2 | R1 0 | R4 0 |  00    00  |  00    00  | PASS | match but no write (ST, branch)
+     60 | R1 R2 | R2 1 | R4 1 |  00    10  |  00    10  | PASS | B matches MEM
+     70 | R1 R2 | R5 1 | R2 1 |  00    01  |  00    01  | PASS | B matches WB
+     80 | R6 R6 | R6 1 | R6 1 |  10    10  |  10    10  | PASS | ADD R7,R6,R6 after 2 writes to R6
+     90 | R0 R7 | R7 1 | R0 1 |  01    10  |  01    10  | PASS | A from WB, B from MEM together
+
+PART 2: exhaustive check (16384 cases)
+  16384 exhaustive cases compared
+
+============================================================================
+PASS: tb_forwarding_unit (Vu Quoc Anh, SE203519) 9 directed + 16384 exhaustive checks, 0 errors

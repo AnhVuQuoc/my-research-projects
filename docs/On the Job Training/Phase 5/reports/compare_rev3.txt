@@ -1,0 +1,35 @@
+Rev 3 layout experiments, OpenLane 2.0.0b17 (Vu Quoc Anh, SE203519)
+ss Fmax = 1000 / (10 - WNS_ss) MHz; skew = flip-flop to flip-flop (make skew), not the ICG gating check pair
+
+run            tt WNS  ss WNS  ss MHz  ff WNS   hold skew tt skew ss  ant slew  cap  area um2  P mW*  slew/cap pins >100,90,80,70 %
+-----------------------------------------------------------------------------------------------------------------------------------
+run_r2_base     4.147  -1.534    86.7   5.655  0.129   0.886   1.564    8    0    0     59113  19.85  0/0 0/0 9/1 13/2
+run_r3_a        3.657  -3.196    75.8   5.643  0.127   0.894   1.578    4    0    0     59441  19.96  0/0 0/0 9/1 9/1
+run_r3_b        3.940  -1.322    88.3   5.333  0.138   0.227   0.383    4    0    0     59368  23.61  0/0 0/0 4/0 31/5
+run_r3_ab       3.877  -2.623    79.2   5.266  0.138   0.208   0.349    3    0    0     59620  23.73  0/0 0/0 0/0 0/0
+run_r3_abt      3.955  -1.149    89.7   5.378  0.138   0.227   0.385    8    0    0     59944  23.87  0/0 0/0 0/0 0/0
+run_r3_bonly    3.936  -1.373    87.9   5.333  0.136   0.240   0.409    6    0    0     59428  23.57  0/0 0/0 8/2 18/4
+run_r3_a20      3.798  -3.086    76.4   5.267  0.124   0.225   0.384    7    0    0     59680  23.72  0/0 0/0 0/0 0/0
+run_r3_m40      3.944  -1.318    88.4   5.334  0.138   0.237   0.403    4    0    0     59476  23.61  0/0 4/1 13/1 23/5
+run_r3_bl       3.936  -1.373    87.9   5.333  0.136   0.240   0.409    6    0    0     59428  23.57  0/0 0/0 8/2 18/4
+run_r3_c16      3.924  -1.139    89.8   5.373  0.096   0.283   0.481    5    0    0     61291  25.07  0/0 0/0 4/0 4/1
+run_r3_c12      3.891  -1.225    89.1   5.352  0.084   0.343   0.593    8    4    1     62106  25.81  4/1 4/1 4/1 4/1
+run_r3          3.950  -1.132    89.8   5.371  0.134   0.229   0.391   10    0    0     60071  23.88  0/0 0/0 0/0 0/0
+run_r3_p85      3.857  -1.225    89.1   5.263  0.124   0.193   0.319    7    0    0     60109  23.89  0/0 0/0 0/0 0/0
+run_r3_o85      4.478  -0.219    97.9   5.605  0.075   0.294   0.513    2   18    3     65422  24.37  18/3 19/3 34/6 44/9
+
+* P = vectorless OpenLane estimate (10 % toggle guess), not the VCD power of section 11.9
+  run_r2_base   Rev 2 RTL, Rev 2 config
+  run_r3_a      Rev 2 RTL + design repair after GRT 20 %, no timing repair after it
+  run_r3_b      Rev 3 RTL (B), Rev 2 config            [pin swap bug: netlist wrong]
+  run_r3_ab     Rev 3 RTL + design repair GRT 20 %      [pin swap bug: netlist wrong]
+  run_r3_abt    Rev 3 RTL + design repair 20 % + timing [pin swap bug: netlist wrong]
+  run_r3_bonly  Rev 3 RTL (B), Rev 2 config (config_r3_bonly.json), GLS PASS
+  run_r3_a20    B + design repair after GRT 20 %, no timing repair after it
+  run_r3_m40    B + design repair before CTS with 40 % margin
+  run_r3_bl     B + CTS -balance_levels (no effect)
+  run_r3_c16    B + A + CTS sink clusters 16 / 35 um
+  run_r3_c12    B + A + CTS sink clusters 12 / 30 um
+  run_r3        B + A: design repair after GRT 0 % + timing repair after GRT, GLS PASS
+  run_r3_p85    run_r3 + PnR at 8.5 ns (signoff 10 ns)
+  run_r3_o85    run_r3 + PnR at 8.5 ns + DELAY 2 synthesis + core util 50 (the _AG recipe)

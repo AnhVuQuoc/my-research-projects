@@ -1,0 +1,16 @@
+== area_0     Chip area for module '\risc8_soc_top': 19797.737600
+RESULT tt  T=10.000 setupWNS=3.547 setupTNS=0.000 holdWNS=0.285 holdTNS=0.000 Tmin=6.453 Fmax=155.0
+RESULT ss  T=10.000 setupWNS=-3.899 setupTNS=-120.733 holdWNS=0.630 holdTNS=0.000 Tmin=13.899 Fmax=71.9
+RESULT ff  T=10.000 setupWNS=6.066 setupTNS=0.000 holdWNS=0.162 holdTNS=0.000 Tmin=3.934 Fmax=254.2
+== delay_0     Chip area for module '\risc8_soc_top': 19797.737600
+RESULT tt  T=10.000 setupWNS=3.439 setupTNS=0.000 holdWNS=0.285 holdTNS=0.000 Tmin=6.561 Fmax=152.4
+RESULT ss  T=10.000 setupWNS=-2.381 setupTNS=-160.335 holdWNS=0.630 holdTNS=0.000 Tmin=12.381 Fmax=80.8
+RESULT ff  T=10.000 setupWNS=5.884 setupTNS=0.000 holdWNS=0.162 holdTNS=0.000 Tmin=4.116 Fmax=243.0
+== delay_1     Chip area for module '\risc8_soc_top': 19797.737600
+RESULT tt  T=10.000 setupWNS=3.788 setupTNS=0.000 holdWNS=0.285 holdTNS=0.000 Tmin=6.212 Fmax=161.0
+RESULT ss  T=10.000 setupWNS=-1.851 setupTNS=-117.110 holdWNS=0.630 holdTNS=0.000 Tmin=11.851 Fmax=84.4
+RESULT ff  T=10.000 setupWNS=6.073 setupTNS=0.000 holdWNS=0.162 holdTNS=0.000 Tmin=3.927 Fmax=254.6
+== delay_3     Chip area for module '\risc8_soc_top': 19797.737600
+RESULT tt  T=10.000 setupWNS=3.185 setupTNS=0.000 holdWNS=0.285 holdTNS=0.000 Tmin=6.815 Fmax=146.7
+RESULT ss  T=10.000 setupWNS=-3.042 setupTNS=-245.856 holdWNS=0.630 holdTNS=0.000 Tmin=13.042 Fmax=76.7
+RESULT ff  T=10.000 setupWNS=5.600 setupTNS=0.000 holdWNS=0.162 holdTNS=0.000 Tmin=4.400 Fmax=227.3

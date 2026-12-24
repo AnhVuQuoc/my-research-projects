@@ -1,0 +1,22 @@
+============================================================================
+ tb_program_counter : self-checking testbench for module program_counter
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cycles (row t = rising edge, sampled at t + 5 ns)
+  time | rst | pc_en | pc_next | pc_out | expected | chk  | note
+     20 |  1  |   0   |     0   |    0   |     0    | PASS | reset -> 0
+     30 |  0  |   1   |     1   |    1   |     1    | PASS | step to PC + 1
+     40 |  0  |   1   |     2   |    2   |     2    | PASS | step again
+     50 |  0  |   0   |    99   |    2   |     2    | PASS | c_en = 0: hold (stall, halt)
+     60 |  0  |   1   |   200   |  200   |   200    | PASS | branch target 200
+     70 |  0  |   1   |   255   |  255   |   255    | PASS | highest address
+     80 |  0  |   1   |     0   |    0   |     0    | PASS | PC + 1 of 255 wraps to 0
+     90 |  1  |   1   |     7   |    0   |     0    | PASS | reset wins over pc_en
+
+PART 2: 2000 random cycles against the reference model
+  2000 random cycles compared
+
+============================================================================
+PASS: tb_program_counter (Vu Quoc Anh, SE203519) 8 directed + 2000 random checks, 0 errors

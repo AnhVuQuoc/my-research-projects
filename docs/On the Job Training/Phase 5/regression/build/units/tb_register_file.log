@@ -1,0 +1,24 @@
+============================================================================
+ tb_register_file : self-checking testbench for module register_file
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cycles (row t = rising edge; before = t-1 ns, after = t+5 ns)
+  time | rst we | write | read  | before | after  | exp b4 / after | chk  | note
+     20 |  1   0 | R0 00 | R0 R7 | 00 00 | 00 00 | 00 00 00 00 | PASS | reset (also active at 10 ns)
+     30 |  0   1 | R1 11 | R1 R0 | 11 00 | 11 00 | 11 00 11 00 | PASS | write R1, bypass on port A
+     40 |  0   1 | R7 77 | R0 R7 | 00 77 | 00 77 | 00 77 00 77 | PASS | write R7, bypass on port B
+     50 |  0   1 | R0 a0 | R0 R0 | a0 a0 | a0 a0 | a0 a0 a0 a0 | PASS | write R0 (ordinary), both
+     60 |  0   0 | R1 ff | R1 R7 | 11 77 | 11 77 | 11 77 11 77 | PASS | we = 0: R1 keeps 11
+     70 |  0   1 | R5 55 | R1 R0 | 11 a0 | 11 a0 | 11 a0 11 a0 | PASS | write R5, other regs read
+     80 |  0   0 | R0 00 | R5 R5 | 55 55 | 55 55 | 55 55 55 55 | PASS | R5 on both ports
+     90 |  0   1 | R5 5b | R5 R1 | 5b 11 | 5b 11 | 5b 11 5b 11 | PASS | overwrite R5, bypass
+    100 |  1   1 | R2 ee | R1 R5 | 11 5b | 00 00 | 11 5b 00 00 | PASS | reset wins over a write
+    110 |  0   0 | R0 00 | R2 R7 | 00 00 | 00 00 | 00 00 00 00 | PASS | R2 stayed 0 after that
+
+PART 2: 4000 random cycles against the reference model
+  4000 random cycles compared
+
+============================================================================
+PASS: tb_register_file (Vu Quoc Anh, SE203519) 10 directed + 4000 random checks, 0 errors

@@ -1,0 +1,27 @@
+{ "signal": [
+  { "name": "ACLK",    "wave": "p.........." },
+  ["AW/W (ghi)",
+   { "name": "AWVALID", "wave": "0.1.0......" },
+   { "name": "AWREADY", "wave": "0..10......" },
+   { "name": "AWADDR",  "wave": "x.=.x......", "data": ["0x08"] },
+   { "name": "WVALID",  "wave": "0.1.0......" },
+   { "name": "WREADY",  "wave": "0..10......" },
+   { "name": "WDATA/WSTRB", "wave": "x.=.x......", "data": ["50505050 / 0001"] }
+  ],
+  ["B",
+   { "name": "BVALID",  "wave": "0...10....." },
+   { "name": "BREADY",  "wave": "0...10....." },
+   { "name": "BRESP",   "wave": "x...=x.....", "data": ["OKAY"] }
+  ],
+  ["AR/R (doc)",
+   { "name": "ARVALID", "wave": "0.....1.0.." },
+   { "name": "ARREADY", "wave": "0......10.." },
+   { "name": "ARADDR",  "wave": "x.....=.x..", "data": ["0x1F"] },
+   { "name": "RVALID",  "wave": "0.......10." },
+   { "name": "RREADY",  "wave": "0.......10." },
+   { "name": "RDATA",   "wave": "x.......=x.", "data": ["A8A8A8A8"] }
+  ]
+],
+  "head": { "text": "AXI4-Lite: a transfer happens on the clock edge with VALID = 1 and READY = 1" },
+  "config": { "hscale": 1.4 }
+}

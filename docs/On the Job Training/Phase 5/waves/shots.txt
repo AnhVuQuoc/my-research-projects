@@ -1,0 +1,17 @@
+p5_01_axi_write_read   sim/tb_soc.vcd          waves/p5_01_axi_write_read.gtkw  150000      700000
+p5_02_apb_uart_tx      sim/tb_soc.vcd          waves/p5_02_apb_uart_tx.gtkw     1340000     2120000
+p5_03_adc_irq_isr      sim/tb_soc.vcd          waves/p5_03_adc_irq_isr.gtkw     41980000    42930000
+p5_04_wfi_sleep        sim/tb_soc.vcd          waves/p5_04_wfi_sleep.gtkw       42900000    43950000
+p5_05_decerr           sim/tb_soc.vcd          waves/p5_05_decerr.gtkw          2521400000  2521800000
+p5_06_slverr_apb       sim/tb_soc.vcd          waves/p5_06_slverr_apb.gtkw      2541950000  2542300000
+p5_07_axi_full_boot    sim/tb_soc_axi.vcd      waves/p5_07_axi_full.gtkw        150000      700000
+p5_07_axi_full_decerr  sim/tb_soc_axi.vcd      waves/p5_07_axi_full.gtkw        2521400000  2521800000
+p5_08_axi_dma_err      sim/tb_systest.vcd      waves/p5_08_axi_dma_err.gtkw     0           5000000
+p5_09_exp_e0_base      sim/exp/e0_base.vcd     waves/p5_09_exp.gtkw             150000      1200000  2100
+p5_09_exp_e1_nofwd     sim/exp/e1_nofwd.vcd    waves/p5_09_exp.gtkw             150000      1200000  2100
+p5_09_exp_e2a_apbwait  sim/exp/e2a_apbwait.vcd waves/p5_09_exp.gtkw             1300000     2300000  2100
+p5_09_exp_e2b_axiwait  sim/exp/e2b_axiwait.vcd waves/p5_09_exp.gtkw             150000      1200000  2100
+p5_09_exp_e3_all       sim/exp/e3_all.vcd      waves/p5_09_exp.gtkw             150000      1200000  2100
+p5_09_exp_e5_regdone   sim/exp/e5_regdone.vcd  waves/p5_09_exp.gtkw             150000      1200000  2100
+p5_10_exp_e4_irq       sim/exp/e4_irq.vcd      waves/p5_10_exp_e4.gtkw          2000000000  4000000000  2100
+p5_10_exp_e4_poll      sim/exp/e4_poll.vcd     waves/p5_10_exp_e4.gtkw          2000000000  4000000000  2100

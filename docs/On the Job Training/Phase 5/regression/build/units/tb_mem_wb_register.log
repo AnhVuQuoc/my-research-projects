@@ -1,0 +1,17 @@
+============================================================================
+ tb_mem_wb_register : self-checking testbench for module mem_wb_register
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cycles (row t = rising edge, sampled at t + 5 ns; outputs packed in port order)
+  time | rst bubble | outputs (hex) | chk  | note
+     20 |  1   0  | 000000000000 | PASS | reset: empty slot
+     30 |  0   0  | 20169e07a640 | PASS | LD R3 retires: memory data 5A
+     40 |  1   0  | 000000000000 | PASS | reset wins
+
+PART 2: 2000 random cycles against the reference model
+  2000 random cycles compared (rst -> 0)
+
+============================================================================
+PASS: tb_mem_wb_register (Vu Quoc Anh, SE203519) 3 directed + 2000 random checks, 0 errors

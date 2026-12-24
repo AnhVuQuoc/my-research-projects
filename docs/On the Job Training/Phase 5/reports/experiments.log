@@ -1,0 +1,9 @@
+experiment                   test    aCPI  asleep   freeze    flush    stall  APBwait   irqs   xfers
+E0 baseline                  PASS    1.77     59%    16660    12558    15091        0    515    6672
+E1 NO_FORWARDING             PASS    2.31     51%    15710    11413    43051        0    477    6312
+E2a APB_WAIT (UART)          PASS    1.81     59%    18920    12533    15061     2318    511    6651
+E2b AXI_WAIT (TADC)          PASS    1.80     59%    18614    12531    15062        0    510    6650
+E3 all three                 PASS    2.39     50%    19682    11364    42843     2108    476    6277
+E5 REG_DONE (timing)         PASS    1.88     58%    22944    12270    14770        0    506    6564
+E4 115200: TX by IRQ         PASS    1.86     85%    82390    20957    31573        0   2032   34497
+E4 115200: TX by poll        PASS    2.72     60%   287732    71794   133319        0   1910   82293

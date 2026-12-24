@@ -81,6 +81,12 @@ report.
 | Project | Summary | Report |
 |---|---|---|
 | [8-bit RISC SoC with UART](docs/On%20the%20Job%20Training/Phase%204/) | 8-bit RISC SoC integrated with UART peripheral, regression suite, FPGA synthesis/implementation (Vivado), and physical layout flow | [Source](docs/On%20the%20Job%20Training/Phase%204/) |
+
+### Phase 5
+
+| Project | Summary | Report |
+|---|---|---|
+| [8-bit RISC AXI SoC](docs/On%20the%20Job%20Training/Phase%205/) | 8-bit RISC SoC with AXI bus interconnect, formal verification, regression testing, FPGA implementation, and full physical layout flow | [Source](docs/On%20the%20Job%20Training/Phase%205/) |
 ---
 
 

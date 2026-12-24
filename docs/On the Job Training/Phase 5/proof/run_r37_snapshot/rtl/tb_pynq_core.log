@@ -1,0 +1,23 @@
+VCD info: dumpfile tb_pynq_core.vcd opened for output.
+[70000] ID = 0x50350001
+[14830000] host read line: "P5 OK!"
+[37510000] host read line: "A0=077"
+[83320000] host read line: "A0=193"
+[1483370000] PWM_HIGH = 32768 of 65536 (duty 50 %)
+[2583690000] host read line: "A2=125"
+[2643755000] loopback ok: "A2=125"
+[2643780000] VIN2 (filtered PWM) = 2023 of 4096
+[2693890000] STATUS.bus_err = 1, BUSERR counter = 4939
+[2693950000] CYCLES 269383 RETIRED 22890
+            SLEEP 223646 (83 %)
+            IRQS  293
+[3109470000] led_count: gpio_out 16 -> 32, bus_err 0 after reload
+[3109560000] IMEM write while running refused with SLVERR, word kept
+[3109660000] WSTRB = 0001 on VIN0: 0xFFF -> 0xf55 (byte 1 kept)
+[3140750000] host read line: "P5 OK!"
+[3181060000] host read line: "A0=245"
+[3257100000] host read line: "P5 OK!"
+[3257100000] BTN3 (debounced) rebooted the SoC: "P5 OK!"
+AXI host  check: 525 writes, 782 reads, 1 SLVERR, 0 DECERR, 2614 busy clocks (2.0 per transfer), 0 protocol errors
+PASS: tb_pynq_core, PYNQ-Z2 block seen from the ARM (Vu Quoc Anh, SE203519)
+tb/tb_pynq_core.v:231: $finish called at 3257100000 (1ps)

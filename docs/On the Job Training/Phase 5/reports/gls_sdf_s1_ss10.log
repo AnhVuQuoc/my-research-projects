@@ -1,0 +1,5 @@
+SDF GLS: run_s1_sdc, corner max_ss_100C_1v60, clock 10 ns, SDF risc8_soc_top__max_ss_100C_1v60.sdf
+SDF messages: 0
+[692037131] uart_tx line 1: "P5 OK!"
+ERROR: timeout
+exit=1

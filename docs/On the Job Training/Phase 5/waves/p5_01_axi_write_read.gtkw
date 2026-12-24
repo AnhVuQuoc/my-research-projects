@@ -1,0 +1,88 @@
+[*] GTKWave save file, Phase 5 RISC8 AXI4-Lite SoC (Vu Quoc Anh, SE203519)
+[*] Boot: ST to RAM (AXI write, 3 clocks), LD of the TADC ID 0x1F = 0xA8 (AXI read)
+[*] Use: gtkwave sim/tb_soc.vcd waves/p5_01_axi_write_read.gtkw &
+[timestart] 150000
+[size] 1500 1000
+[pos] -1 -1
+[sst_width] 200
+[signals_width] 330
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@200
+-CPU data port (MEM stage)
+@28
+tb_soc.dut.u_soc.clk
+@22
+tb_soc.dut.u_soc.u_cpu.pc_out[7:0]
+@28
+tb_soc.dut.u_soc.dreq
+@28
+tb_soc.dut.u_soc.dwe
+@22
+tb_soc.dut.u_soc.daddr[7:0]
+@22
+tb_soc.dut.u_soc.dwdata[7:0]
+@28
+tb_soc.dut.u_soc.ddone
+@22
+tb_soc.dut.u_soc.drdata[7:0]
+@28
+tb_soc.dut.u_soc.u_cpu.freeze
+@200
+-AXI4-Lite write (master side)
+@22
+tb_soc.dut.u_soc.awaddr[31:0]
+@28
+tb_soc.dut.u_soc.awvalid
+@28
+tb_soc.dut.u_soc.awready
+@22
+tb_soc.dut.u_soc.wdata[31:0]
+@22
+tb_soc.dut.u_soc.wstrb[3:0]
+@28
+tb_soc.dut.u_soc.wvalid
+@28
+tb_soc.dut.u_soc.wready
+@28
+tb_soc.dut.u_soc.bvalid
+@28
+tb_soc.dut.u_soc.bready
+@22
+tb_soc.dut.u_soc.bresp[1:0]
+@200
+-AXI4-Lite read (master side)
+@22
+tb_soc.dut.u_soc.araddr[31:0]
+@28
+tb_soc.dut.u_soc.arvalid
+@28
+tb_soc.dut.u_soc.arready
+@28
+tb_soc.dut.u_soc.rvalid
+@28
+tb_soc.dut.u_soc.rready
+@22
+tb_soc.dut.u_soc.rdata[31:0]
+@22
+tb_soc.dut.u_soc.rresp[1:0]
+@200
+-interconnect: slave select (0 RAM, 1 TADC, 2 APB)
+@22
+tb_soc.dut.u_soc.x_awvalid[2:0]
+@22
+tb_soc.dut.u_soc.x_arvalid[2:0]
+@22
+tb_soc.dut.u_soc.u_xbar.wr_sel[1:0]
+@22
+tb_soc.dut.u_soc.u_xbar.rd_sel[1:0]
+@200
+-TADC register port
+@28
+tb_soc.dut.u_soc.u_tadc.reg_rd
+@22
+tb_soc.dut.u_soc.u_tadc.reg_addr[3:0]
+@22
+tb_soc.dut.u_soc.u_tadc.reg_rdata[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

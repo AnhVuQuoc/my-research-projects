@@ -1,0 +1,103 @@
+##   0:00:00  Solver: z3
+##   0:00:02  Checking assertions in step 0..
+##   0:00:02  Checking assertions in step 1..
+##   0:00:02  Checking assertions in step 2..
+##   0:00:02  Checking assertions in step 3..
+##   0:00:02  Checking assertions in step 4..
+##   0:00:02  Checking assertions in step 5..
+##   0:00:02  Checking assertions in step 6..
+##   0:00:02  Checking assertions in step 7..
+##   0:00:02  Checking assertions in step 8..
+##   0:00:02  Checking assertions in step 9..
+##   0:00:02  Checking assertions in step 10..
+##   0:00:02  Checking assertions in step 11..
+##   0:00:02  Checking assertions in step 12..
+##   0:00:02  Checking assertions in step 13..
+##   0:00:02  Checking assertions in step 14..
+##   0:00:03  Checking assertions in step 15..
+##   0:00:03  Checking assertions in step 16..
+##   0:00:03  Checking assertions in step 17..
+##   0:00:03  Checking assertions in step 18..
+##   0:00:03  Checking assertions in step 19..
+##   0:00:04  Checking assertions in step 20..
+##   0:00:04  Checking assertions in step 21..
+##   0:00:04  Checking assertions in step 22..
+##   0:00:05  Checking assertions in step 23..
+##   0:00:05  Checking assertions in step 24..
+##   0:00:05  Checking assertions in step 25..
+##   0:00:06  Checking assertions in step 26..
+##   0:00:06  Checking assertions in step 27..
+##   0:00:07  Checking assertions in step 28..
+##   0:00:08  Checking assertions in step 29..
+##   0:00:08  Status: PASSED
+arbiter: BMC 30, P1..P5                                    Status: PASSED   (expected PASSED)
+##   0:00:00  Solver: z3
+##   0:00:00  Trying induction in step 20..
+##   0:00:00  Trying induction in step 19..
+##   0:00:00  Trying induction in step 18..
+##   0:00:00  Temporal induction successful.
+##   0:00:00  Status: PASSED
+arbiter: k-induction 20, P1..P4                            Status: PASSED   (expected PASSED)
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:00  Checking assertions in step 2..
+##   0:00:00  Checking assertions in step 3..
+##   0:00:00  Checking assertions in step 4..
+##   0:00:00  Checking assertions in step 5..
+##   0:00:00  BMC failed!
+##   0:00:00  Assert failed in fv_arbiter: fv_arbiter.v:182.9-182.35 ($fv_arbiter.v:182$assert$293)
+##   0:00:00  Status: FAILED
+mutant 1 (round robin priority not toggled)                Status: FAILED   (expected FAILED)
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:00  Checking assertions in step 2..
+##   0:00:00  Checking assertions in step 3..
+##   0:00:00  BMC failed!
+##   0:00:00  Assert failed in fv_arbiter: fv_arbiter.v:146.45-146.94 ($fv_arbiter.v:146$assert$225)
+##   0:00:00  Status: FAILED
+mutant 2 (address mux on the registered owner)             Status: FAILED   (expected FAILED)
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:00  Checking assertions in step 2..
+##   0:00:00  BMC failed!
+##   0:00:00  Assert failed in fv_arbiter: fv_arbiter.v:118.9-118.44 ($fv_arbiter.v:118$assert$164)
+##   0:00:00  Assert failed in fv_arbiter: fv_arbiter.v:122.24-122.42 ($fv_arbiter.v:122$assert$175)
+##   0:00:00  Status: FAILED
+mutant 3 (B sent to master 1 always)                       Status: FAILED   (expected FAILED)
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:00  Checking assertions in step 2..
+##   0:00:00  Checking assertions in step 3..
+##   0:00:00  Checking assertions in step 4..
+##   0:00:00  Checking assertions in step 5..
+##   0:00:00  Checking assertions in step 6..
+##   0:00:00  Checking assertions in step 7..
+##   0:00:01  Checking assertions in step 8..
+##   0:00:01  Checking assertions in step 9..
+##   0:00:02  Checking assertions in step 10..
+##   0:00:03  Checking assertions in step 11..
+##   0:00:05  Checking assertions in step 12..
+##   0:00:06  Checking assertions in step 13..
+##   0:00:08  Checking assertions in step 14..
+ (2 seconds) /-\|/               (3 seconds) -\              ##   0:00:12  Checking assertions in step 15..
+ (2 seconds) /-\|/               (3 seconds) -\|              ##   0:00:15  Checking assertions in step 16..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-              ##   0:00:19  Checking assertions in step 17..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|              ##   0:00:24  Checking assertions in step 18..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-              ##   0:00:30  Checking assertions in step 19..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\              ##   0:00:35  Checking assertions in step 20..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|              ##   0:00:41  Checking assertions in step 21..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-              ##   0:00:47  Checking assertions in step 22..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/-\               (8 seconds) |/-\              ##   0:00:56  Checking assertions in step 23..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/-\               (8 seconds) |/-\|/-\|/               (9 seconds) -\              ##   0:01:05  Checking assertions in step 24..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/-\               (8 seconds) |/-\|/-\|/               (9 seconds) -\|/-\|/-\               (10 seconds) |/-\|/-               ##   0:01:16  Checking assertions in step 25..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/-\               (8 seconds) |/-\|/-\|/               (9 seconds) -\|/-\|/-\               (10 seconds) |/-\|/-\|/                (11 seconds) -\|/-\|/-               ##   0:01:27  Checking assertions in step 26..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/-\               (8 seconds) |/-\|/-\|/               (9 seconds) -\|/-\|/-\               (10 seconds) |/-\|/-\|/                (11 seconds) -\|/-\|/-\                (12 seconds) |/-\|/-\|/                (13 seconds) -\|/-\|/-\                (14 seconds) |/-\|/-\|/                (15 seconds) -\|/-\|/-\                (16 seconds) |               ##   0:01:44  Checking assertions in step 27..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/-\               (8 seconds) |/-\|/-\|/               (9 seconds) -\|/-\|/-\               (10 seconds) |/-\|/-\|/                (11 seconds) -\|/-\|/-\                (12 seconds) |/-\|/-\|/                (13 seconds) -\|/-\|               ##   0:01:57  Checking assertions in step 28..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/-\               (8 seconds) |/-\|/-\|/               (9 seconds) -\|/-\|/-\               (10 seconds) |/-\|/-\|/                (11 seconds) -\|/-\|/-\                (12 seconds) |/-\|/-\|/                (13 seconds) -\|/-\|/               ##   0:02:11  Checking assertions in step 29..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/-\               (8 seconds) |/-\|/-\|/               (9 seconds) -\|/-\|/-\               (10 seconds) |/-\|/-\|/                (11 seconds) -\|/-\|/-\                (12 seconds) |/-\|/-\|/                (13 seconds) -\|/-\|/-\               ##   0:02:25  Status: PASSED
+interconnect: BMC 30, no hang, legal, isolation            Status: PASSED   (expected PASSED)
+FORMAL: all results as expected

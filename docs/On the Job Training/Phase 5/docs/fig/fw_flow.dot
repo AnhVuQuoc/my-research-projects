@@ -1,0 +1,35 @@
+digraph fw {   graph [fontname="Inter", fontsize=11, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.05"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+  rankdir=TB; nodesep=0.25; ranksep=0.28;
+  node [fontsize=9.5];
+  subgraph cluster_main { label="Chương trình chính (r0..r4)"; fontname="Inter"; color="#999999"; style=rounded;
+    start [label="reset → JMP start\nline buffer = \"P5 OK!\\r\\n\"\nkiểm tra ID 0x1F = 0xA8", fillcolor="#e8eef6"];
+    setup [label="Timer: PRESC 3, LOAD 255, CMP 64, EN\nADC: SMP 3, DIV 2, CTRL 0x05 (trig = tràn timer)\nTADC IRQ_EN 0x40 (watermark)"];
+    txgo  [label="tx_go (DI): TX_PTR = 8\nUART IRQ_EN = 3, EI"];
+    m0    [label="main: DI\nđọc MBOX_FLAG", shape=box];
+    q1    [label="FLAG = 0 ?", shape=diamond, style=filled, fillcolor="#ffffff"];
+    wfi   [label="WFI (IE = 0: ngủ tới khi có irq)\nEI → ISR chạy ngay"];
+    have  [label="FLAG = 0, lấy CODE, CH\nEI\nđọc GPIO IN: SW → kênh ADC\nBTN0 → LD 0x80 (DECERR)\nBTN1 → ST 0xE4 (SLVERR)"];
+    q2    [label="đổi kênh hoặc\n|code − last| ≥ 2 ?", shape=diamond, style=filled, fillcolor="#ffffff"];
+    q3    [label="TX đang bận\n(TX_PTR ≠ 0) ?", shape=diamond, style=filled, fillcolor="#ffffff"];
+    rep   [label="LAST = code, ch\n\"A<ch>=\" + 3 chữ số (đếm BCD)\nvào RAM[8..13]"];
+  }
+  start -> setup -> txgo -> m0 -> q1;
+  q1 -> wfi [label="có"]; wfi -> m0;
+  q1 -> have [label="không"]; have -> q2;
+  q2 -> m0 [label="không"]; q2 -> q3 [label="có"];
+  q3 -> m0 [label="có (thử lại\nở mẫu sau)"]; q3 -> rep [label="không"]; rep -> txgo;
+  subgraph cluster_isr { label="ISR tại 0x10 (r5..r7)"; fontname="Inter"; color="#999999"; style=rounded;
+    i0 [label="UART STATUS: RX_VALID ?", shape=diamond, style=filled, fillcolor="#ffffff"];
+    i1 [label="LD RXDATA → ST TMR_CMP\n(độ rộng PWM = byte/256)"];
+    i2 [label="ADC_RCH bit7: FIFO có dữ liệu ?", shape=diamond, style=filled, fillcolor="#ffffff"];
+    i3 [label="CH = RCH[1:0]; LD ADC_DATA (pop)\nRAM[1] = code, GPIO OUT = code\nMBOX_FLAG = 1"];
+    i4 [label="TX_PTR ≠ 0 và TX_FULL = 0 ?", shape=diamond, style=filled, fillcolor="#ffffff"];
+    i5 [label="TXDATA = RAM[TX_PTR]; TX_PTR++\nhết dòng: TX_PTR = 0, IRQ_EN = 1"];
+    i6 [label="RETI", fillcolor="#e8eef6"];
+  }
+  i0 -> i1 [label="có"]; i0 -> i2 [label="không"]; i1 -> i2;
+  i2 -> i3 [label="có"]; i2 -> i4 [label="không"]; i3 -> i4;
+  i4 -> i5 [label="có"]; i4 -> i6 [label="không"]; i5 -> i6;
+}

@@ -1,0 +1,8 @@
+============================================================================
+ tb_cpu_irq : interrupt lockstep for cpu_top (RETI, EI, DI, WFI, IRQ)
+ Student: Vu Quoc Anh | Roll number: SE203519
+============================================================================
+  coverage: take_run 2020, take_sleep 445, wake_without_IE 54, WFI sleeps 508, RETI 2373, EI 1078, DI 361,
+            irq_during_stall 50, take_with_flag_write_in_EX 148
+            P4: take_during_stall 50, take_with_taken_branch 335
+PASS: tb_cpu_irq (Vu Quoc Anh, SE203519) 400 random programs, 146104 lockstep + 80023 invariant checks, 0 errors

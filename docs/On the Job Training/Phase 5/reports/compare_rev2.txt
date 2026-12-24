@@ -1,0 +1,25 @@
+Metric                         run_100mhz_v2        run_s1_sdc       run_r2_base       run_r2_area      run_r2_delay
+Instances (std cells)                   5723              5095              6382              6683              7261
+Hold buffers                             628                 0                32                 0                38
+Setup buffers                             25                25                10                 7                 0
+Cell area (um2)                      54245.8           47959.7           59112.9           64780.9           66075.9
+Utilization                            0.719             0.636             0.632             0.693             0.543
+Wirelength (um)                       149730            130646            158380            168973            205532
+Setup WNS tt (ns)                      3.863             4.123             4.147             3.656             4.323
+Setup WNS ss (ns)                     -1.547            -1.582            -1.534            -2.006            -1.161
+Setup TNS ss (ns)                    -45.514           -34.361          -118.799          -196.388            -3.754
+Setup WNS ff (ns)                      5.927             6.056             5.655             5.349             5.610
+Hold WNS tt (ns)                       0.311             0.267             0.253             0.234             0.264
+Hold WNS ss (ns)                       0.869             0.629             0.609             0.579             0.624
+Hold WNS ff (ns)                       0.109             0.137             0.129             0.115             0.135
+Clock skew tt (ns)                     0.216            -0.212             0.902             0.840            -1.036
+Power total tt (mW)                    13.05             11.95             19.85             25.35             30.10
+IR drop worst (mV)                      3.11              2.85              5.50              7.40              3.49
+Antenna nets                               3                 4                 8                10                 6
+Max fanout violations                     49                47                61                60                61
+Max slew violations ss                     0                 0                 0                 0                 5
+Max cap violations ss                      0                 0                 0                 0                 2
+Lint warnings                            441                 0                 0                 0                 0
+Route DRC                                  0                 0                 0                 0                 0
+Magic DRC                                  0                 0                 0                 0                 0
+LVS errors                                 0                 0                 0                 0                 0

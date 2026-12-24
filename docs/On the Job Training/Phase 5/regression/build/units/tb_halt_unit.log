@@ -1,0 +1,23 @@
+============================================================================
+ tb_halt_unit : self-checking testbench for module halt_unit
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cycles (row t = rising edge; outputs at t-1 ns, halted at t+5 ns)
+  time | rst hlt st bfl | halt pc_en flush | halted | expected | chk  | note
+     20 |  1   0   0   0  |  0    1     0   |   0    | 0 1 0 0 | PASS | reset: running
+     30 |  0   0   0   0  |  0    1     0   |   0    | 0 1 0 0 | PASS | normal fetch
+     40 |  0   0   1   0  |  0    0     0   |   0    | 0 0 0 0 | PASS | stall: PC holds, no flush
+     50 |  0   0   0   1  |  0    1     1   |   0    | 0 1 1 0 | PASS | taken branch: flush IF/ID
+     60 |  0   1   1   0  |  0    0     0   |   0    | 0 0 0 0 | PASS | HLT in ID but stalled: not yet
+     70 |  0   1   0   0  |  1    0     1   |   1    | 1 0 1 1 | PASS | n ID: freeze PC, flush, set halted
+     80 |  0   0   0   0  |  1    0     1   |   1    | 1 0 1 1 | PASS | halted stays 1 (pipeline drains)
+     90 |  0   0   0   1  |  1    0     1   |   1    | 1 0 1 1 | PASS | still halted
+    100 |  1   0   0   0  |  1    0     1   |   0    | 1 0 1 0 | PASS | reset clears halted
+
+PART 2: 4000 random cycles against the reference model
+  4000 random cycles compared
+
+============================================================================
+PASS: tb_halt_unit (Vu Quoc Anh, SE203519) 9 directed + 4000 random checks, 0 errors

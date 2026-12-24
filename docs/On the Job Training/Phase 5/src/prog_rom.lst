@@ -1,0 +1,222 @@
+  0  C042          JMP  start
+ 16  8EF4  isr:    LDI  r7, UART_STAT
+ 17  ADC0          LD   r6, [r7]
+ 18  8A02          LDI  r5, 2
+ 19  3DA8          AND  r6, r6, r5         ; RX_VALID ?
+ 20  D019          BZ   isr_adc
+ 21  8EF8          LDI  r7, UART_RX
+ 22  ADC0          LD   r6, [r7]           ; the byte (this read clears RX_VALID)
+ 23  8E13          LDI  r7, TMR_CMP
+ 24  BDC0          ST   r6, [r7]           ; new PWM duty = byte / 256
+ 25  8E1B          LDI  r7, ADC_RCH
+ 26  ADC0          LD   r6, [r7]           ; [7] = FIFO has data, [1:0] = channel of the head
+ 27  8A80          LDI  r5, 0x80
+ 28  3B70          AND  r5, r5, r6
+ 29  D02B          BZ   isr_tx             ; FIFO empty
+ 30  8A03          LDI  r5, 3
+ 31  3DA8          AND  r6, r6, r5
+ 32  8E02          LDI  r7, MBOX_CH
+ 33  BDC0          ST   r6, [r7]           ; mailbox channel
+ 34  8E1A          LDI  r7, ADC_DATA
+ 35  ADC0          LD   r6, [r7]           ; pop the result (exactly one pop per LD)
+ 36  8E01          LDI  r7, MBOX_CODE
+ 37  BDC0          ST   r6, [r7]           ; mailbox code
+ 38  8EE0          LDI  r7, GPIO_OUT
+ 39  BDC0          ST   r6, [r7]           ; LEDs follow every sample
+ 40  8E00          LDI  r7, MBOX_FLAG
+ 41  8C01          LDI  r6, 1
+ 42  BDC0          ST   r6, [r7]           ; mailbox full
+ 43  8E06  isr_tx: LDI  r7, TX_PTR
+ 44  ADC0          LD   r6, [r7]
+ 45  4DB0          OR   r6, r6, r6
+ 46  D041          BZ   isr_end            ; no line to send
+ 47  8EF4          LDI  r7, UART_STAT
+ 48  ABC0          LD   r5, [r7]
+ 49  8E01          LDI  r7, 1
+ 50  3B78          AND  r5, r5, r7         ; TX_FULL ?
+ 51  E041          BNZ  isr_end            ; holding register still full: next time
+ 52  AB80          LD   r5, [r6]           ; next character of the line buffer
+ 53  8EF0          LDI  r7, UART_TX
+ 54  BBC0          ST   r5, [r7]
+ 55  9C01          ADDI r6, 1
+ 56  8A10          LDI  r5, 0x10
+ 57  3B70          AND  r5, r5, r6         ; pointer reached 16 ?
+ 58  D03F          BZ   isr_ptr
+ 59  8C00          LDI  r6, 0              ; line done: TX idle, "THR empty" interrupt off
+ 60  8EFC          LDI  r7, UART_IRQEN
+ 61  8A01          LDI  r5, 1
+ 62  BBC0          ST   r5, [r7]
+ 63  8E06          LDI  r7, TX_PTR
+ 64  BDC0          ST   r6, [r7]
+ 65  0001          RETI
+ 66  8008  start:  LDI  r0, LINE           ; line buffer = "P5 OK!\r\n"
+ 67  8250          LDI  r1, 'P'
+ 68  B200          ST   r1, [r0]
+ 69  9001          ADDI r0, 1
+ 70  8235          LDI  r1, '5'
+ 71  B200          ST   r1, [r0]
+ 72  9001          ADDI r0, 1
+ 73  8220          LDI  r1, ' '
+ 74  B200          ST   r1, [r0]
+ 75  9001          ADDI r0, 1
+ 76  824F          LDI  r1, 'O'
+ 77  B200          ST   r1, [r0]
+ 78  9001          ADDI r0, 1
+ 79  824B          LDI  r1, 'K'
+ 80  B200          ST   r1, [r0]
+ 81  9001          ADDI r0, 1
+ 82  8221          LDI  r1, '!'
+ 83  B200          ST   r1, [r0]
+ 84  9001          ADDI r0, 1
+ 85  820D          LDI  r1, 13
+ 86  B200          ST   r1, [r0]
+ 87  9001          ADDI r0, 1
+ 88  820A          LDI  r1, 10
+ 89  B200          ST   r1, [r0]
+ 90  801F          LDI  r0, TADC_ID        ; bring-up check: is the Timer/ADC block there?
+ 91  A200          LD   r1, [r0]
+ 92  84A8          LDI  r2, 0xA8
+ 93  5250          XOR  r1, r1, r2
+ 94  D065          BZ   id_ok
+ 95  800B          LDI  r0, 11             ; no: the boot line becomes "P5 ER!"
+ 96  8245          LDI  r1, 'E'
+ 97  B200          ST   r1, [r0]
+ 98  800C          LDI  r0, 12
+ 99  8252          LDI  r1, 'R'
+100  B200          ST   r1, [r0]
+101  8000  id_ok:  LDI  r0, MBOX_FLAG      ; variables
+102  8200          LDI  r1, 0
+103  B200          ST   r1, [r0]
+104  8006          LDI  r0, TX_PTR
+105  B200          ST   r1, [r0]
+106  8004          LDI  r0, LAST_CODE
+107  B200          ST   r1, [r0]
+108  8005          LDI  r0, LAST_CH
+109  82FF          LDI  r1, 0xFF           ; impossible channel: the first sample is printed
+110  B200          ST   r1, [r0]
+111  8011          LDI  r0, TMR_PRESC      ; timer: tick every 4 clocks, 256 ticks per period
+112  8203          LDI  r1, 3
+113  B200          ST   r1, [r0]
+114  8012          LDI  r0, TMR_LOAD
+115  82FF          LDI  r1, 255
+116  B200          ST   r1, [r0]
+117  8013          LDI  r0, TMR_CMP
+118  8240          LDI  r1, 64             ; PWM duty 64 / 256 = 25 %
+119  B200          ST   r1, [r0]
+120  8010          LDI  r0, TMR_CTRL
+121  8201          LDI  r1, 1              ; EN
+122  B200          ST   r1, [r0]
+123  8016          LDI  r0, ADC_SMP
+124  8203          LDI  r1, 3              ; sample window 4 ticks
+125  B200          ST   r1, [r0]
+126  8017          LDI  r0, ADC_DIV
+127  8202          LDI  r1, 2              ; 1 tick = 3 clocks (minimum with CMP_SYNC = 1)
+128  B200          ST   r1, [r0]
+129  8015          LDI  r0, ADC_CTRL
+130  8205          LDI  r1, 0x05           ; EN, TRIG_SEL = 1 (timer overflow), CH 0, WM = 1 entry
+131  B200          ST   r1, [r0]
+132  801D          LDI  r0, TADC_IRQEN
+133  8240          LDI  r1, 0x40           ; interrupt on FIFO watermark (level >= 1)
+134  B200          ST   r1, [r0]
+135  C0E4          JMP  tx_go              ; send the boot line, then the main loop
+136  0003  main:   DI
+137  8200          LDI  r1, MBOX_FLAG
+138  A040          LD   r0, [r1]
+139  4000          OR   r0, r0, r0         ; LD writes no flag: set Z from r0
+140  E090          BNZ  have
+141  0004          WFI                     ; IE = 0: wake up on irq, do not take it yet
+142  0002          EI                      ; now the ISR runs
+143  C088          JMP  main
+144  B240  have:   ST   r1, [r1]           ; r1 = 0: MBOX_FLAG = 0 (still with IE = 0)
+145  8201          LDI  r1, MBOX_CODE
+146  A040          LD   r0, [r1]           ; r0 = code
+147  8202          LDI  r1, MBOX_CH
+148  A440          LD   r2, [r1]           ; r2 = channel
+149  0002          EI
+150  82E4          LDI  r1, GPIO_IN        ; switches and buttons
+151  A640          LD   r3, [r1]
+152  8803          LDI  r4, 3
+153  3918          AND  r4, r4, r3         ; SW1:SW0 = channel for the next samples
+154  6900          SHL  r4, r4
+155  6900          SHL  r4, r4
+156  6900          SHL  r4, r4
+157  6900          SHL  r4, r4
+158  8205          LDI  r1, 0x05
+159  4908          OR   r4, r4, r1
+160  8215          LDI  r1, ADC_CTRL
+161  B840          ST   r4, [r1]
+162  8810          LDI  r4, 0x10
+163  3918          AND  r4, r4, r3
+164  D0A7          BZ   no_b0
+165  8280          LDI  r1, HOLE
+166  A840          LD   r4, [r1]           ; BTN0: no slave at 0x80 -> DECERR, bus_err = 1
+167  8820  no_b0:  LDI  r4, 0x20
+168  3918          AND  r4, r4, r3
+169  D0AC          BZ   no_b1
+170  82E4          LDI  r1, GPIO_IN
+171  B840          ST   r4, [r1]           ; BTN1: GPIO IN is read only -> SLVERR, bus_err = 1
+172  8205  no_b1:  LDI  r1, LAST_CH        ; report on change
+173  A840          LD   r4, [r1]
+174  5910          XOR  r4, r4, r2
+175  E0B8          BNZ  report             ; other channel
+176  8204          LDI  r1, LAST_CODE
+177  A840          LD   r4, [r1]
+178  2820          SUB  r4, r0, r4         ; d = code - last
+179  D088          BZ   main               ; d = 0
+180  98FF          ADDI r4, -1
+181  D088          BZ   main               ; d = +1
+182  9802          ADDI r4, 2
+183  D088          BZ   main               ; d = -1
+184  8206  report: LDI  r1, TX_PTR         ; previous line still going out?
+185  A840          LD   r4, [r1]
+186  4920          OR   r4, r4, r4
+187  E088          BNZ  main               ; yes: report at the next sample
+188  8204          LDI  r1, LAST_CODE
+189  B040          ST   r0, [r1]
+190  8205          LDI  r1, LAST_CH
+191  B440          ST   r2, [r1]
+192  8208          LDI  r1, LINE           ; "A<ch>=" into the line buffer
+193  8641          LDI  r3, 'A'
+194  B640          ST   r3, [r1]
+195  8209          LDI  r1, 9
+196  9430          ADDI r2, '0'
+197  B440          ST   r2, [r1]
+198  820A          LDI  r1, 10
+199  863D          LDI  r3, '='
+200  B640          ST   r3, [r1]
+201  8200          LDI  r1, 0              ; decimal: count r0 down, count r3 r2 r1 up (BCD)
+202  8400          LDI  r2, 0              ; r1 = ones, r2 = tens, r3 = hundreds
+203  8600          LDI  r3, 0              ; (no carry branch in the ISA, only equality tests)
+204  4000          OR   r0, r0, r0
+205  D0DB          BZ   cdone
+206  9201  cloop:  ADDI r1, 1
+207  880A          LDI  r4, 10
+208  5908          XOR  r4, r4, r1
+209  E0D9          BNZ  cnext
+210  8200          LDI  r1, 0
+211  9401          ADDI r2, 1
+212  880A          LDI  r4, 10
+213  5910          XOR  r4, r4, r2
+214  E0D9          BNZ  cnext
+215  8400          LDI  r2, 0
+216  9601          ADDI r3, 1
+217  90FF  cnext:  ADDI r0, -1
+218  E0CE          BNZ  cloop
+219  9630  cdone:  ADDI r3, '0'
+220  880B          LDI  r4, 11
+221  B700          ST   r3, [r4]
+222  9430          ADDI r2, '0'
+223  880C          LDI  r4, 12
+224  B500          ST   r2, [r4]
+225  9230          ADDI r1, '0'
+226  880D          LDI  r4, 13
+227  B300          ST   r1, [r4]           ; bytes 14, 15 keep "\r\n" from the boot line
+228  0003  tx_go:  DI
+229  8206          LDI  r1, TX_PTR
+230  8008          LDI  r0, LINE
+231  B040          ST   r0, [r1]
+232  82FC          LDI  r1, UART_IRQEN
+233  8003          LDI  r0, 3              ; RX_VALID + THR empty
+234  B040          ST   r0, [r1]
+235  0002          EI                      ; the first "THR empty" interrupt comes at once
+236  C088          JMP  main

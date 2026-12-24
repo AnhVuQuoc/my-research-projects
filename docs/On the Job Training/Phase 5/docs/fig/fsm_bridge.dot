@@ -1,0 +1,11 @@
+digraph b {   graph [fontname="Inter", fontsize=11, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.05"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+  rankdir=LR;
+  IDLE [fillcolor="#e8eef6"];
+  IDLE -> SETUP  [label="AW+W hoặc AR\n(ghi ưu tiên)\nPSEL=1, PENABLE=0"];
+  SETUP -> ACCESS [label="PENABLE=1"];
+  ACCESS -> ACCESS [label="PREADY=0 (chờ)"];
+  ACCESS -> RESP [label="PREADY=1\nPSLVERR → SLVERR"];
+  RESP -> IDLE [label="BREADY / RREADY"];
+}

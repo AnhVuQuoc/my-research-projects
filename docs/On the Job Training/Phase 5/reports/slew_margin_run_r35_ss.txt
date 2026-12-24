@@ -1,0 +1,6 @@
+Slew / capacitance limit use, run_r35, ss corner (ss_100C_1v60, SPEF max, sta)
+limit scaled to   slew pins over   cap pins over
+  100 %                 0                0
+   90 %                 0                0
+   80 %                16                2
+   70 %                38                3

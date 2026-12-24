@@ -1,0 +1,7 @@
+Warning: Replacing memory \mem with list of registers. See src/sync_fifo.v:45
+ERROR: Found 110 unproven $equiv cells in 'equiv_status -assert'.
+LEC FAILED  (see reports/lec_status.txt and reports/lec.log)
+
+real	25m56.953s
+user	25m37.809s
+sys	0m0.551s

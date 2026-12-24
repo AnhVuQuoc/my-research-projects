@@ -1,0 +1,25 @@
+Metric                         run_100mhz_v2        run_s1_sdc
+Instances (std cells)                   5723              5095
+Hold buffers                             628                 0
+Setup buffers                             25                25
+Cell area (um2)                      54245.8           47959.7
+Utilization                            0.719             0.636
+Wirelength (um)                       149730            130646
+Setup WNS tt (ns)                      3.863             4.123
+Setup WNS ss (ns)                     -1.547            -1.582
+Setup TNS ss (ns)                    -45.514           -34.361
+Setup WNS ff (ns)                      5.927             6.056
+Hold WNS tt (ns)                       0.311             0.267
+Hold WNS ss (ns)                       0.869             0.629
+Hold WNS ff (ns)                       0.109             0.137
+Clock skew tt (ns)                     0.216            -0.212
+Power total tt (mW)                    13.05             11.95
+IR drop worst (mV)                      3.11              2.85
+Antenna nets                               3                 4
+Max fanout violations                     49                47
+Max slew violations ss                     0                 0
+Max cap violations ss                      0                 0
+Lint warnings                            441                 0
+Route DRC                                  0                 0
+Magic DRC                                  0                 0
+LVS errors                                 0                 0

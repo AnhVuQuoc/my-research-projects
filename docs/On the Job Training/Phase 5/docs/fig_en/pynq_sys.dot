@@ -1,0 +1,22 @@
+digraph p {   graph [fontname="Inter", fontsize=11, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.05"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+  rankdir=LR; nodesep=0.25; ranksep=0.4; node [fontsize=9.5];
+  subgraph cluster_ps { label="PS (ARM Cortex-A9, Linux PYNQ)"; fontname="Inter"; color="#999999"; style=rounded;
+    py [label="Jupyter: p5_demo.ipynb\np5_soc.P5SoC\n(pynq.Overlay, MMIO)", fillcolor="#e8eef6"];
+    gp [label="M_AXI_GP0\nFCLK_CLK0 100 MHz"];
+  }
+  ic [label="AXI interconnect\n+ proc_sys_reset"];
+  subgraph cluster_pl { label="PL: p5_core = p5_pynq_core (0x4000_0000)"; fontname="Inter"; color="#999999"; style=rounded;
+    regs [label="host registers\nCTRL STATUS VIN0/1 ...\nperformance counters\nPWM width measure"];
+    imem [label="IMEM 256×16\n(firmware.mem,\nrewritable by the host)"];
+    soc  [label="risc8_soc\n(unchanged)", fillcolor="#e8eef6"];
+    afe  [label="AFE emulation\nS/H, DAC, compare\nch0/1 = VIN0/1\nch2 = RC(pwm_out)\nch3 = triangle"];
+    vu   [label="virtual UART\nTX FIFO 16 → uart_tx\nuart_rx → RX FIFO 512"];
+  }
+  board [label="Board PYNQ-Z2\nSW1..0, BTN0..3\nLD0..3, LD4/LD5 RGB\nPMOD JA (TX RX PWM SAMPLE)", shape=note, fillcolor="#ffffff"];
+  py -> gp -> ic -> regs;
+  regs -> imem; imem -> soc [label="instr"]; regs -> afe [label="VIN"]; afe -> soc [label="adc_cmp"]; soc -> afe [label="adc_dac,\nadc_sample"];
+  regs -> vu; vu -> soc [label="uart_rx"]; soc -> vu [label="uart_tx"];
+  soc -> board [label="gpio, pwm,\nbus_err"]; board -> soc [label="gpio_in"];
+}

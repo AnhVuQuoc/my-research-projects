@@ -1,0 +1,11 @@
+============================================================================
+ tb_sync_fifo : 8 x 10-bit first-word-fall-through FIFO
+ Student: Vu Quoc Anh | Roll number: SE203519
+============================================================================
+PART 1: directed corner cases
+  filled: level 8 full 1, 9th push dropped (overflow seen 1)
+  push + pop while full: level 8, head 101 (the oldest)
+  drained: level 0 empty 1, pops while empty 2
+PART 2: 30,000 random clocks with changing push / pop rates
+  coverage: full 7852, empty 12602, overflow 3870, push+pop while full 1780, pop while empty 8179
+PASS: tb_sync_fifo (Vu Quoc Anh, SE203519) 30060 cycle checks, 0 errors

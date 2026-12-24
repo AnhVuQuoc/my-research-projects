@@ -1,0 +1,15 @@
+digraph v {   graph [fontname="Inter", fontsize=11, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.05"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+  rankdir=LR; nodesep=0.2; ranksep=0.3; node [fontsize=9.5];
+  u1 [label="Unit (8)\ntb_bus ×4, tb_sar_sync\ntb_xbar, tb_arb, tb_systest"];
+  fo [label="Formal (Rev 2)\narbiter: BMC + k-induction\ninterconnect: BMC 30\n3 mutants caught", fillcolor="#fff4d6"];
+  u2 [label="P3/P4 regression\n9 testbenches + 16 CPU units\ntb_cpu_irq RAND_WAIT"];
+  s1 [label="System\ntb_soc: 10 checks\n6 checker AXI + 1 APB"];
+  x1 [label="Experiments E0..E5\nCPI, asleep %, lost cycles"];
+  f1 [label="FPGA\ntb_pynq_core (BFM)\ntest_cosim (real Python driver)"];
+  g1 [label="After synthesis\nLEC 1,062 / 1,062\nGLS 868 clk/bit"];
+  p1 [label="Layout\nSTA 9 corner\nDRC / LVS / antenna", fillcolor="#f4f4f4"];
+  p2 [label="After layout (Rev 2)\nGLS with SDF tt 10 ns, ss 12 ns\npower from VCD", fillcolor="#fff4d6"];
+  u1 -> s1; fo -> s1; u2 -> s1; s1 -> x1; s1 -> g1 -> p1 -> p2; s1 -> f1;
+}

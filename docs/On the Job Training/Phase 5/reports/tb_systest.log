@@ -1,0 +1,9 @@
+gpio_out = 0xa5 (0xA5 = pass), halted = 1
+Clock: 493 clocks, 259 CPU clock edges, 234 gated (25 asleep in WFI)
+DMA: 4 reads and 4 writes over its own AXI port
+SYS cpu   check: 18 writes, 14 reads, 0 SLVERR, 1 DECERR, 90 busy clocks (2.8 per transfer), 0 protocol errors
+SYS dma   check: 4 writes, 4 reads, 0 SLVERR, 0 DECERR, 16 busy clocks (2.0 per transfer), 0 protocol errors
+SYS fab   check: 22 writes, 18 reads, 0 SLVERR, 1 DECERR, 106 busy clocks (2.6 per transfer), 0 protocol errors
+SYS APB   check: 13 transfers, 0 PSLVERR, 0 wait clocks, 0 protocol errors
+PASS: tb_systest, Rev 2 DMA + interrupts + clock gate (Vu Quoc Anh, SE203519)
+tb/tb_systest.v:102: $finish called at 4965000 (1ps)

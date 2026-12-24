@@ -1,0 +1,13 @@
+digraph m {   graph [fontname="Inter", fontsize=11, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.05"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+  rankdir=LR;
+  IDLE [fillcolor="#e8eef6"];
+  IDLE -> WRITE [label="req & we\nAWVALID=WVALID=1\nWSTRB = 1<<addr[1:0]"];
+  IDLE -> READ  [label="req & !we\nARVALID=1"];
+  WRITE -> WRITE [label="chờ AWREADY / WREADY\n(mỗi kênh hạ VALID riêng)"];
+  WRITE -> BRESP [label="AW và W đã xong"];
+  BRESP -> IDLE  [label="BVALID: done=1\nlast_resp=BRESP"];
+  READ -> RRESP  [label="ARREADY"];
+  RRESP -> IDLE  [label="RVALID: done=1\nrdata = lane addr[1:0]"];
+}

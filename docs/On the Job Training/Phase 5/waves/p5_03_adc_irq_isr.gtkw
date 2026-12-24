@@ -1,0 +1,58 @@
+[*] GTKWave save file, Phase 5 RISC8 AXI4-Lite SoC (Vu Quoc Anh, SE203519)
+[*] Timer overflow -> ADC sample and 8 bit decisions -> FIFO -> irq -> ISR pops ADC_DATA -> RETI
+[*] Use: gtkwave sim/tb_soc.vcd waves/p5_03_adc_irq_isr.gtkw &
+[timestart] 41980000
+[size] 1500 1000
+[pos] -1 -1
+[sst_width] 200
+[signals_width] 330
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@200
+-timer and ADC (Phase 3 block)
+@28
+tb_soc.dut.u_soc.clk
+@22
+tb_soc.dut.u_soc.u_tadc.u_tadc.u_timer.cnt[7:0]
+@28
+tb_soc.dut.u_soc.u_tadc.u_tadc.tmr_ovf
+@28
+tb_soc.adc_sample
+@22
+tb_soc.adc_dac[7:0]
+@28
+tb_soc.adc_cmp
+@28
+tb_soc.dut.u_soc.u_tadc.u_tadc.adc_eoc
+@22
+tb_soc.dut.u_soc.u_tadc.u_tadc.adc_result[7:0]
+@24
+tb_soc.dut.u_soc.u_tadc.u_tadc.fifo_level[3:0]
+@28
+tb_soc.dut.u_soc.irq_tadc
+@200
+-CPU
+@28
+tb_soc.dut.u_soc.u_cpu.irq_take
+@22
+tb_soc.dut.u_soc.u_cpu.pc_out[7:0]
+@28
+tb_soc.dut.u_soc.u_cpu.IRQ.ie
+@28
+tb_soc.dut.u_soc.dreq
+@22
+tb_soc.dut.u_soc.daddr[7:0]
+@28
+tb_soc.dut.u_soc.dwe
+@22
+tb_soc.dut.u_soc.drdata[7:0]
+@28
+tb_soc.dut.u_soc.u_cpu.freeze
+@28
+tb_soc.dut.u_soc.u_tadc.reg_rd
+@22
+tb_soc.dut.u_soc.u_tadc.reg_addr[3:0]
+@22
+tb_soc.gpio_out[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

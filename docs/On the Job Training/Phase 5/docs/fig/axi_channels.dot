@@ -1,0 +1,12 @@
+digraph c {   graph [fontname="Inter", fontsize=11, bgcolor="white", pad=0.15, nodesep=0.3, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.05"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+  rankdir=LR; nodesep=0.12; ranksep=1.6;
+  M [label="Master\n(axil_master)", fillcolor="#e8eef6", height=2.2, width=1.4];
+  S [label="Slave\n(RAM, TADC, bridge)", fillcolor="#e8eef6", height=2.2, width=1.4];
+  M -> S [label="AW: AWADDR, AWPROT   (AWVALID →, ← AWREADY)"];
+  M -> S [label="W: WDATA, WSTRB   (WVALID →, ← WREADY)"];
+  S -> M [label="B: BRESP   (BVALID →, ← BREADY)"];
+  M -> S [label="AR: ARADDR, ARPROT   (ARVALID →, ← ARREADY)"];
+  S -> M [label="R: RDATA, RRESP   (RVALID →, ← RREADY)"];
+}

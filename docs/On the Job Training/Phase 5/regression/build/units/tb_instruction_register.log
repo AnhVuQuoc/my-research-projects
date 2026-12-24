@@ -1,0 +1,23 @@
+============================================================================
+ tb_instruction_register : self-checking testbench for module instruction_register
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cycles (row t = rising edge, sampled at t + 5 ns)
+  time | rst ld fl | in   pc  | out  pc  v | expected   | chk  | note
+     20 |  1  1  0 | 8205   0 | 0000   0 0 | 0000   0 0 | PASS | reset: empty slot (0000)
+     30 |  0  1  0 | 8205   0 | 8205   0 1 | 8205   0 1 | PASS | load LDI R1,5
+     40 |  0  1  0 | 8403   1 | 8403   1 1 | 8403   1 1 | PASS | load next word
+     50 |  0  0  0 | 1650   2 | 8403   1 1 | 8403   1 1 | PASS | ir_load = 0: hold (stall)
+     60 |  0  1  0 | 1650   2 | 1650   2 1 | 1650   2 1 | PASS | load after the stall
+     70 |  0  1  1 | 2850   3 | 0000   0 0 | 0000   0 0 | PASS | lush (branch or halt) wins
+     80 |  0  0  0 | 5ae0   4 | 0000   0 0 | 0000   0 0 | PASS | hold keeps the bubble
+     90 |  0  1  0 | 5ae0   4 | 5ae0   4 1 | 5ae0   4 1 | PASS | load again
+    100 |  1  1  0 | f000   7 | 0000   0 0 | 0000   0 0 | PASS | reset wins over load
+
+PART 2: 2000 random cycles against the reference model
+  2000 random cycles compared
+
+============================================================================
+PASS: tb_instruction_register (Vu Quoc Anh, SE203519) 9 directed + 2000 random checks, 0 errors

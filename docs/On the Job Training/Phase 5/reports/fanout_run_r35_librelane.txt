@@ -1,0 +1,4 @@
+runs/run_r35: 1 max fanout violations (limit 10, SDC set_max_fanout)
+  clock root  :   1  largest fanout 16, 0 would pass without their antenna diodes
+  pin                                   cell        fanout  logic  diode  kind
+  clkbuf_0_clk_regs/X                   clkbuf_16       16     16      0  clock root

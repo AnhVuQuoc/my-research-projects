@@ -1,0 +1,32 @@
+============================================================================
+ tb_soc : system test, RISC-8 CPU + Timer/SAR ADC (firmware asm/soc_demo.asm)
+ Student: Vu Quoc Anh | Roll number: SE203519
+============================================================================
+  CPU halted after 1219 cycles, 83 I/O accesses, 2 interrupts, 735 cycles asleep
+  PASS | M[80] = a8  A: ID register
+  PASS | M[81] = 81  B: ADC_RCH before pop = VALID, ch1
+  PASS | M[82] = 56  B: ch1 code (1.111 V)
+  PASS | M[83] = 50  B: ADC_RCH after pop = LVALID, LCH 1
+  PASS | M[90] = 9b  C: ch2 sample via watermark ISR
+  PASS | M[91] = 9b  C: ch2 sample via watermark ISR
+  PASS | M[92] = 9b  C: ch2 sample via watermark ISR
+  PASS | M[93] = 9b  C: ch2 sample via watermark ISR
+  PASS | M[94] = 9b  C: ch2 sample via watermark ISR
+  PASS | M[95] = 9b  C: ch2 sample via watermark ISR
+  PASS | M[96] = 9b  C: ch2 sample via watermark ISR
+  PASS | M[97] = 9b  C: ch2 sample via watermark ISR
+  PASS | M[98] = 00  C: nothing stored past the 8th sample
+  PASS | M[84] = 4c  D: IRQ_STAT = FIFO_WM | ADC_WD | ADC_EOC
+  PASS | M[85] = e8  D: ch3 code (3.0 V)
+  PASS | M[86] = 1f  F: 1st pop, ch0 (0.40 V)
+  PASS | M[87] = 56  F: 2nd pop, ch1
+  PASS | M[88] = 10  F: ADC_STAT empty after 2 pops
+  PASS | M[89] = 54  G: IRQ_STAT = FIFO_WM | FIFO_OVR | ADC_EOC
+  PASS | M[8a] = a8  G: ADC_STAT = WM | FULL | LEVEL 8
+  PASS | RAM words of the I/O page that were written = 0
+  PASS | C: interrupts taken = 2
+  PASS | C: irq rising edges = 2
+  PASS | C: cycles asleep in WFI = 735
+  PASS | E: PWM high clocks out of 100 = 30
+============================================================================
+PASS: tb_soc (Vu Quoc Anh, SE203519) 25 checks, 0 errors

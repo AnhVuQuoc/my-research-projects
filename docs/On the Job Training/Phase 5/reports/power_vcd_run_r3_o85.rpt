@@ -1,0 +1,16 @@
+Warning 198: runs/run_r3_o85/final/nl/risc8_soc_top.nl.v line 25108, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_TAPCELL_ROW_0_254.
+Warning 198: runs/run_r3_o85/final/nl/risc8_soc_top.nl.v line 28137, module sky130_ef_sc_hd__decap_12 not found. Creating black box for FILLER_0_0_3.
+Warning 198: runs/run_r3_o85/final/nl/risc8_soc_top.nl.v line 28139, module sky130_fd_sc_hd__fill_1 not found. Creating black box for FILLER_0_0_27.
+Warning 198: runs/run_r3_o85/final/nl/risc8_soc_top.nl.v line 28176, module sky130_fd_sc_hd__fill_2 not found. Creating black box for FILLER_0_0_362.
+Annotated 20940 pin activities.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.38e-03   4.23e-05   1.06e-08   3.42e-03  52.6%
+Combinational          1.62e-04   2.25e-04   1.87e-08   3.87e-04   5.9%
+Clock                  1.50e-03   1.20e-03   1.14e-08   2.70e-03  41.5%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  5.04e-03   1.47e-03   4.08e-08   6.51e-03 100.0%
+                          77.4%      22.6%       0.0%

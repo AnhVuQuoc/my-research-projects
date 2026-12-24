@@ -1,0 +1,25 @@
+============================================================================
+ tb_hazard_unit : self-checking testbench for module hazard_unit
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed pipeline situations (row t: applied at t, sampled at t + 5 ns)
+  time | ID: ra rb ua.ub bz.bnz | EX: rd we wbs zwe | LU  FL | stall | chk  | ID instruction after EX instruction
+     10 | R1 R2 11 00 | R3 1 0 1 |  0   0  |   0   | PASS | ADD R4,R1,R2 after ADD R3: none
+     20 | R3 R2 11 00 | R3 1 1 0 |  1   0  |   1   | PASS | ADD R4,R3,R2 after LD R3: port A
+     30 | R1 R3 11 00 | R3 1 1 0 |  1   0  |   1   | PASS | ADD R4,R1,R3 after LD R3: port B
+     40 | R3 R3 11 00 | R3 1 1 0 |  1   0  |   1   | PASS | ADD R4,R3,R3 after LD R3: both
+     50 | R0 R5 11 00 | R5 1 1 0 |  1   0  |   1   | PASS | ST R5,[R0] after LD R5: store data
+     60 | R5 R2 11 00 | R5 1 1 0 |  1   0  |   1   | PASS | ST R2,[R5] after LD R5: address
+     70 | R3 R7 00 00 | R3 1 1 0 |  0   0  |   0   | PASS | LDI R3,0xC8 after LD R3: fields only
+     80 | R1 R1 10 00 | R1 1 0 1 |  0   0  |   0   | PASS | ADDI R1 after ADD R1: forwarded
+     90 | R0 R0 00 10 | R1 1 0 1 |  0   1  |   1   | PASS | BZ after SUB: flag stall
+    100 | R0 R0 00 01 | R1 1 0 1 |  0   1  |   1   | PASS | BNZ after ADDI: flag stall
+    110 | R0 R0 00 10 | R1 1 0 0 |  0   0  |   0   | PASS | BZ after LDI: old flag is fine
+
+PART 2: exhaustive check (65536 cases)
+  65536 exhaustive cases compared
+
+============================================================================
+PASS: tb_hazard_unit (Vu Quoc Anh, SE203519) 11 directed + 65536 exhaustive checks, 0 errors

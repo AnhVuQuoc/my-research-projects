@@ -1,0 +1,41 @@
+============================================================================
+ tb_control_unit : self-checking testbench for module control_unit
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1a: decoder truth table (rd = R1, rs1 = R2, rs2 = R3, Z = 0, stall = 0)
+  time | opcode  | alu src wb rwe mwe zwe cwe ua ub | ra rb | j/bz/bnz/hlt | pc_sel | chk
+     10 | 0 NOP   |  0  0  0  0   0   0   0   0  0  | R2 R3 | 0000 |   0    | PASS
+     20 | 1 ADD   |  0  0  0  1   0   1   1   1  1  | R2 R3 | 0000 |   0    | PASS
+     30 | 2 SUB   |  1  0  0  1   0   1   1   1  1  | R2 R3 | 0000 |   0    | PASS
+     40 | 3 AND   |  2  0  0  1   0   1   0   1  1  | R2 R3 | 0000 |   0    | PASS
+     50 | 4 OR    |  3  0  0  1   0   1   0   1  1  | R2 R3 | 0000 |   0    | PASS
+     60 | 5 XOR   |  4  0  0  1   0   1   0   1  1  | R2 R3 | 0000 |   0    | PASS
+     70 | 6 SHL   |  5  0  0  1   0   1   1   1  0  | R2 R3 | 0000 |   0    | PASS
+     80 | 7 SHR   |  6  0  0  1   0   1   1   1  0  | R2 R3 | 0000 |   0    | PASS
+     90 | 8 LDI   |  7  1  0  1   0   0   0   0  0  | R2 R3 | 0000 |   0    | PASS
+    100 | 9 ADDI  |  0  1  0  1   0   1   1   1  0  | R1 R3 | 0000 |   0    | PASS
+    110 | a LD    |  8  0  1  1   0   0   0   1  0  | R2 R3 | 0000 |   0    | PASS
+    120 | b ST    |  8  0  0  0   1   0   0   1  1  | R2 R1 | 0000 |   0    | PASS
+    130 | c JMP   |  0  0  0  0   0   0   0   0  0  | R2 R3 | 1000 |   1    | PASS
+    140 | d BZ    |  0  0  0  0   0   0   0   0  0  | R2 R3 | 0100 |   0    | PASS
+    150 | e BNZ   |  0  0  0  0   0   0   0   0  0  | R2 R3 | 0010 |   1    | PASS
+    160 | f HLT   |  0  0  0  0   0   0   0   0  0  | R2 R3 | 0001 |   0    | PASS
+
+PART 1b: branch decision in ID
+  time | instr | Z | stall | pc_sel flush | exp | chk  | note
+    170 | JMP   | 0 |   0   |   1    1  |  1  | PASS | JMP is always taken
+    180 | JMP   | 0 |   1   |   0    0  |  0  | PASS | JMP not taken while stalled
+    190 | BZ    | 1 |   0   |   1    1  |  1  | PASS | BZ, Z = 1: taken
+    200 | BZ    | 0 |   0   |   0    0  |  0  | PASS | BZ, Z = 0: not taken
+    210 | BZ    | 1 |   1   |   0    0  |  0  | PASS | BZ waits (flag stall)
+    220 | BNZ   | 0 |   0   |   1    1  |  1  | PASS | BNZ, Z = 0: taken
+    230 | BNZ   | 1 |   0   |   0    0  |  0  | PASS | BNZ, Z = 1: not taken
+    240 | HLT   | 1 |   0   |   0    0  |  0  | PASS | HLT is not a branch
+
+PART 2: exhaustive check (32768 cases)
+  32768 exhaustive cases compared
+
+============================================================================
+PASS: tb_control_unit (Vu Quoc Anh, SE203519) 24 directed + 32768 exhaustive checks, 0 errors

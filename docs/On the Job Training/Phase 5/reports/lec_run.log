@@ -1,0 +1,6 @@
+Warning: Replacing memory \mem with list of registers. See src/sync_fifo.v:45
+LEC PASSED  (see reports/lec_status.txt)
+
+real	37m13.501s
+user	36m36.638s
+sys	0m0.888s

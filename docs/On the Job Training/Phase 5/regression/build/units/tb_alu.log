@@ -1,0 +1,33 @@
+============================================================================
+ tb_alu : self-checking testbench for module alu
+ Student : Vu Quoc Anh | Roll number: SE203519
+ Vivado  : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed cases (row t: applied at t, sampled at t + 5 ns)
+  time |  a  |  b  | op | result | C | Z | exp R  C Z | chk  | note
+  -----+-----+-----+----+--------+---+---+------------+------+-----
+     10 |  05 |  03 |  0  |   08   | 0 | 0 |  08 0 0  | PASS | ADD 5 + 3
+     20 |  c8 |  64 |  0  |   2c   | 1 | 0 |  2c 1 0  | PASS | ADD 200 + 100 carries
+     30 |  ff |  01 |  0  |   00   | 1 | 1 |  00 1 1  | PASS | ADD 255 + 1 = 0
+     40 |  64 |  1e |  1  |   46   | 0 | 0 |  46 0 0  | PASS | SUB 100 - 30, no borrow
+     50 |  64 |  c8 |  1  |   9c   | 1 | 0 |  9c 1 0  | PASS | SUB 100 - 200, borrow
+     60 |  4d |  4d |  1  |   00   | 0 | 1 |  00 0 1  | PASS | SUB equal: Z = 1, C = 0
+     70 |  00 |  01 |  1  |   ff   | 1 | 0 |  ff 1 0  | PASS | SUB 0 - 1 = 255, borrow
+     80 |  f0 |  3c |  2  |   30   | 0 | 0 |  30 0 0  | PASS | AND
+     90 |  f0 |  3c |  3  |   fc   | 0 | 0 |  fc 0 0  | PASS | OR
+    100 |  f0 |  3c |  4  |   cc   | 0 | 0 |  cc 0 0  | PASS | XOR
+    110 |  5a |  5a |  4  |   00   | 0 | 1 |  00 0 1  | PASS | XOR with itself = 0
+    120 |  f0 |  00 |  5  |   e0   | 1 | 0 |  e0 1 0  | PASS | SHL: C = old bit 7
+    130 |  80 |  00 |  5  |   00   | 1 | 1 |  00 1 1  | PASS | SHL 80 = 0, C = 1
+    140 |  3c |  00 |  6  |   1e   | 0 | 0 |  1e 0 0  | PASS | SHR: C = old bit 0 = 0
+    150 |  01 |  00 |  6  |   00   | 1 | 1 |  00 1 1  | PASS | SHR 01 = 0, C = 1
+    160 |  11 |  a5 |  7  |   a5   | 0 | 0 |  a5 0 0  | PASS | PASS_B (LDI)
+    170 |  81 |  a5 |  8  |   81   | 0 | 0 |  81 0 0  | PASS | PASS_A (LD/ST address)
+    180 |  12 |  34 |  9  |   00   | 0 | 1 |  00 0 1  | PASS | unused code 9 -> 0
+
+PART 2: exhaustive check against the integer reference (655360 cases)
+  655360 exhaustive cases compared
+
+============================================================================
+PASS: tb_alu (Vu Quoc Anh, SE203519) 18 directed + 655360 exhaustive checks, 0 errors

@@ -1,0 +1,47 @@
+{
+    "DESIGN_NAME": "risc8_soc_top",
+    "VERILOG_FILES": "dir::src/*.v",
+    "VERILOG_INCLUDE_DIRS": "dir::src",
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 10,
+    "PNR_SDC_FILE": "dir::constraints/risc8_soc_pnr_85_f9.sdc",
+    "SIGNOFF_SDC_FILE": "dir::constraints/risc8_soc.sdc",
+    "IO_PIN_ORDER_CFG": "dir::constraints/pin_order.cfg",
+    "SYNTH_STRATEGY": "DELAY 2",
+    "FP_CORE_UTIL": 50,
+    "PL_TIMING_DRIVEN": true,
+    "PL_RESIZER_SETUP_SLACK_MARGIN": 0.25,
+    "RUN_POST_GRT_RESIZER_TIMING": true,
+    "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.25,
+    "EXTRA_EXCLUDED_CELLS": [
+        "sky130_fd_sc_hd__clkdlybuf*",
+        "sky130_fd_sc_hd__dly*",
+        "sky130_fd_sc_hd__buf_1"
+    ],
+    "RSZ_CORNERS": [
+        "nom_tt_025C_1v80",
+        "max_ss_100C_1v60",
+        "min_ff_n40C_1v95"
+    ],
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 55,
+    "DESIGN_REPAIR_MAX_CAP_PCT": 55,
+    "RUN_HEURISTIC_DIODE_INSERTION": false,
+    "RUN_ANTENNA_REPAIR": true,
+    "DIODE_ON_PORTS": "in",
+    "GRT_ANTENNA_REPAIR_ITERS": 10,
+    "GRT_ANTENNA_REPAIR_MARGIN": 20,
+    "PDN_VOFFSET": 5,
+    "PDN_HOFFSET": 5,
+    "PDN_VWIDTH": 2,
+    "PDN_HWIDTH": 2,
+    "PDN_VPITCH": 30,
+    "PDN_HPITCH": 30,
+    "PDN_SKIPTRIM": true,
+    "VERILOG_DEFINES": [
+        "SKY130"
+    ],
+    "CTS_SINK_CLUSTERING_SIZE": 10,
+    "CTS_SINK_CLUSTERING_MAX_DIAMETER": 50,
+    "CTS_BALANCE_LEVELS": true,
+    "CTS_DISTANCE_BETWEEN_BUFFERS": 40
+}

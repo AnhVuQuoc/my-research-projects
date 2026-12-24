@@ -1,0 +1,23 @@
+============================================================================
+ tb_cpu_if : the 1-clock CPU bus of timer_adc8_cpu_if
+ Student: Vu Quoc Anh | Roll number: SE203519
+============================================================================
+  PASS | LD ID                                        | a8
+  PASS | ST TMR_LOAD then LD in the next clock        | 31
+  PASS | rdata = 0 when cs = 0                        | 00
+  PASS | ADC_STAT after reset                         | 10
+  info | conversion of ch1 finished 13 clocks after the ST
+  PASS | ADC_RCH before the pop                       | 81
+  PASS | ADC_DATA = code of 1.111 V                   | 56
+  PASS | 1 LD popped exactly 1 result                 | 10
+  PASS | ADC_RCH after the pop: LCH = 1               | 50
+  PASS | 2 results queued (WM | LEVEL 2)              | 82
+  PASS | back-to-back LD 1 (ch0)                      | 1f
+  PASS | back-to-back LD 2 (ch3)                      | e8
+  PASS | empty after 2 back-to-back pops              | 10
+  PASS | IRQ_STAT = ADC_EOC                           | 04
+  PASS | irq low while IRQ_EN = 0                     | 00
+  PASS | irq high after IRQ_EN = ADC_EOC              | 01
+  PASS | irq low after the W1C clear                  | 00
+  PASS | PWM high clocks out of 100 (CMP 3, LOAD 9)   | 1e
+PASS: tb_cpu_if (Vu Quoc Anh, SE203519) 17 checks, 0 errors

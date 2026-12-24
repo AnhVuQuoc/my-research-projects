@@ -1,0 +1,229 @@
+============================================================================
+ tb_cpu : self-checking testbench for cpu_top (8-bit, 5-stage pipeline)
+ Student: Vu Quoc Anh | Roll number: SE203519
+ Course : Phase 1 Capstone | Lecturer: Shivashish Pal
+ Vivado : press "Run All" (the run ends by itself with $finish)
+============================================================================
+
+PART 1: directed tests (rows 10 ns apart; row t is sampled at t + 5 ns)
+
+  --- reset values ---
+      35 | PASS | PC after reset = 00
+      35 | PASS | R0 after reset = 00
+      35 | PASS | R7 after reset = 00
+      35 | PASS | Zero after reset = 0
+      35 | PASS | Carry after reset = 0
+      35 | PASS | halted after reset = 0
+      35 | PASS | IF/ID empty after reset = 0
+      35 | PASS | ID/EX empty after reset = 0
+      35 | PASS | EX/MEM empty after reset = 0
+      35 | PASS | MEM/WB empty after reset = 0
+
+  --- program.mem (demo): 8 retirements expected, HLT expected in cycle 13 ---
+  time  | cyc | IF  | ID  | EX  | MEM | WB  | retiring       | st fl fA fB | WB write       | check
+  ------+-----+-----+-----+-----+-----+-----+----------------+-------------+----------------+------
+      60 |   1 |   0 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+      70 |   2 |   1 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+      80 |   3 |   2 |   0 |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+      90 |   4 |   3 |   1 |   0 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     100 |   5 |   4 |   2 |   1 |   0 |  -- | bubble         | 0  0  0  0  | -              | -
+     110 |   6 |   5 |   3 |   2 |   1 |   0 | LDI R1,5       | 0  0  1  2  | R1=05          | PASS
+     120 |   7 |   6 |   4 |   3 |   2 |   1 | LDI R2,3       | 0  0  0  1  | R2=03          | PASS
+     130 |   8 |   7 |   5 |   4 |   3 |   2 | ADD R3,R1,R2   | 0  0  1  2  | R3=08          | PASS
+     140 |   9 |   8 |   6 |   5 |   4 |   3 | SUB R4,R1,R2   | 0  0  2  0  | R4=02          | PASS
+     150 |  10 |   9 |   7 |   6 |   5 |   4 | XOR R5,R3,R4   | 0  1  2  0  | R5=0a          | PASS
+     160 |  11 |   9 |  -- |   7 |   6 |   5 | SHL R6,R5      | 0  1  0  0  | R6=14          | PASS
+     170 |  12 |   9 |  -- |  -- |   7 |   6 | ADDI R6,100    | 0  1  0  0  | R6=78          | PASS
+     180 |  13 |   9 |  -- |  -- |  -- |   7 | HLT            | 0  1  0  0  | none           | PASS
+     185 | PASS | HLT retired in cycle 13 = 4 + 8 + 1 bubbles
+     235 | PASS | drained: 5 cycles after HLT, no retirement, PC frozen at 9, halted = 1
+     241 | PASS | final R3 (5 + 3) = 08
+     241 | PASS | final R5 (8 XOR 2) = 0a
+     241 | PASS | final R6 (10 << 1, + 100) = 78
+
+  --- prog_arith.mem: 9 retirements expected, HLT expected in cycle 14 ---
+  time  | cyc | IF  | ID  | EX  | MEM | WB  | retiring       | st fl fA fB | WB write       | check
+  ------+-----+-----+-----+-----+-----+-----+----------------+-------------+----------------+------
+     260 |   1 |   0 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     270 |   2 |   1 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     280 |   3 |   2 |   0 |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     290 |   4 |   3 |   1 |   0 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     300 |   5 |   4 |   2 |   1 |   0 |  -- | bubble         | 0  0  2  0  | -              | -
+     310 |   6 |   5 |   3 |   2 |   1 |   0 | LDI R1,200     | 0  0  1  2  | R1=c8          | PASS
+     320 |   7 |   6 |   4 |   3 |   2 |   1 | LDI R2,100     | 0  0  1  0  | R2=64          | PASS
+     330 |   8 |   7 |   5 |   4 |   3 |   2 | ADD R3,R1,R2   | 0  0  0  0  | R3=2c          | PASS
+     340 |   9 |   8 |   6 |   5 |   4 |   3 | SUB R4,R2,R1   | 0  0  2  2  | R4=9c          | PASS
+     350 |  10 |   9 |   7 |   6 |   5 |   4 | SUB R5,R1,R2   | 0  0  0  0  | R5=64          | PASS
+     360 |  11 |  10 |   8 |   7 |   6 |   5 | SUB R6,R5,R5   | 0  1  2  0  | R6=00          | PASS
+     370 |  12 |  10 |  -- |   8 |   7 |   6 | ADDI R7,255    | 0  1  0  0  | R7=ff          | PASS
+     380 |  13 |  10 |  -- |  -- |   8 |   7 | ADDI R7,1      | 0  1  0  0  | R7=00          | PASS
+     390 |  14 |  10 |  -- |  -- |  -- |   8 | HLT            | 0  1  0  0  | none           | PASS
+     395 | PASS | HLT retired in cycle 14 = 4 + 9 + 1 bubbles
+     445 | PASS | drained: 5 cycles after HLT, no retirement, PC frozen at 10, halted = 1
+     451 | PASS | final R3 (200 + 100 mod 256) = 2c
+     451 | PASS | final R4 (100 - 200 mod 256) = 9c
+     451 | PASS | final R7 (255 + 1 mod 256) = 00
+     451 | PASS | final Zero = 1
+     451 | PASS | final Carry (255 + 1) = 1
+
+  --- prog_logic.mem: 9 retirements expected, HLT expected in cycle 14 ---
+  time  | cyc | IF  | ID  | EX  | MEM | WB  | retiring       | st fl fA fB | WB write       | check
+  ------+-----+-----+-----+-----+-----+-----+----------------+-------------+----------------+------
+     470 |   1 |   0 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     480 |   2 |   1 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     490 |   3 |   2 |   0 |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     500 |   4 |   3 |   1 |   0 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     510 |   5 |   4 |   2 |   1 |   0 |  -- | bubble         | 0  0  0  0  | -              | -
+     520 |   6 |   5 |   3 |   2 |   1 |   0 | LDI R1,240     | 0  0  1  2  | R1=f0          | PASS
+     530 |   7 |   6 |   4 |   3 |   2 |   1 | LDI R2,60      | 0  0  0  1  | R2=3c          | PASS
+     540 |   8 |   7 |   5 |   4 |   3 |   2 | AND R3,R1,R2   | 0  0  0  0  | R3=30          | PASS
+     550 |   9 |   8 |   6 |   5 |   4 |   3 | OR R4,R1,R2    | 0  0  0  0  | R4=fc          | PASS
+     560 |  10 |   9 |   7 |   6 |   5 |   4 | XOR R5,R1,R2   | 0  0  0  0  | R5=cc          | PASS
+     570 |  11 |  10 |   8 |   7 |   6 |   5 | SHL R6,R1      | 0  1  0  0  | R6=e0          | PASS
+     580 |  12 |  10 |  -- |   8 |   7 |   6 | SHR R7,R2      | 0  1  2  2  | R7=1e          | PASS
+     590 |  13 |  10 |  -- |  -- |   8 |   7 | XOR R0,R1,R1   | 0  1  1  1  | R0=00          | PASS
+     600 |  14 |  10 |  -- |  -- |  -- |   8 | HLT            | 0  1  0  0  | none           | PASS
+     605 | PASS | HLT retired in cycle 14 = 4 + 9 + 1 bubbles
+     655 | PASS | drained: 5 cycles after HLT, no retirement, PC frozen at 10, halted = 1
+     661 | PASS | final R6 (F0 << 1) = e0
+     661 | PASS | final R7 (3C >> 1) = 1e
+     661 | PASS | final R0 (ordinary register) = 00
+     661 | PASS | final Zero = 1
+     661 | PASS | final Carry (from SHR: old bit 0) = 0
+
+  --- prog_mem.mem: 11 retirements expected, HLT expected in cycle 18 ---
+  time  | cyc | IF  | ID  | EX  | MEM | WB  | retiring       | st fl fA fB | WB write       | check
+  ------+-----+-----+-----+-----+-----+-----+----------------+-------------+----------------+------
+     680 |   1 |   0 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     690 |   2 |   1 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     700 |   3 |   2 |   0 |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     710 |   4 |   3 |   1 |   0 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     720 |   5 |   4 |   2 |   1 |   0 |  -- | bubble         | 0  0  2  0  | -              | -
+     730 |   6 |   5 |   3 |   2 |   1 |   0 | LDI R1,128     | 0  0  1  2  | R1=80          | PASS
+     740 |   7 |   6 |   4 |   3 |   2 |   1 | LDI R2,90      | 1  0  0  0  | R2=5a          | PASS
+     750 |   8 |   6 |   4 |  -- |   3 |   2 | ST R2,[R1]     | 0  0  0  0  | M[80]=5a       | PASS
+     760 |   9 |   7 |   5 |   4 |  -- |   3 | LD R3,[R1]     | 0  0  1  1  | R3=5a          | PASS
+     770 |  10 |   8 |   6 |   5 |   4 |  -- | bubble         | 0  0  0  0  | -              | -
+     780 |  11 |   9 |   7 |   6 |   5 |   4 | ADD R4,R3,R3   | 0  0  2  1  | R4=b4          | PASS
+     790 |  12 |  10 |   8 |   7 |   6 |   5 | ADDI R1,1      | 1  0  1  0  | R1=81          | PASS
+     800 |  13 |  10 |   8 |  -- |   7 |   6 | ST R4,[R1]     | 0  0  0  0  | M[81]=b4       | PASS
+     810 |  14 |  11 |   9 |   8 |  -- |   7 | LD R5,[R1]     | 0  0  0  1  | R5=b4          | PASS
+     820 |  15 |  12 |  10 |   9 |   8 |  -- | bubble         | 0  1  0  0  | -              | -
+     830 |  16 |  12 |  -- |  10 |   9 |   8 | ST R5,[R0]     | 0  1  0  0  | M[00]=b4       | PASS
+     840 |  17 |  12 |  -- |  -- |  10 |   9 | LD R6,[R0]     | 0  1  0  0  | R6=b4          | PASS
+     850 |  18 |  12 |  -- |  -- |  -- |  10 | HLT            | 0  1  0  0  | none           | PASS
+     855 | PASS | HLT retired in cycle 18 = 4 + 11 + 3 bubbles
+     905 | PASS | drained: 5 cycles after HLT, no retirement, PC frozen at 12, halted = 1
+     911 | PASS | final M[80] = 5a
+     911 | PASS | final M[81] = b4
+     911 | PASS | final M[00] = b4
+     911 | PASS | final R6 (LD after ST) = b4
+
+  --- prog_branch.mem: 23 retirements expected, HLT expected in cycle 46 ---
+  time  | cyc | IF  | ID  | EX  | MEM | WB  | retiring       | st fl fA fB | WB write       | check
+  ------+-----+-----+-----+-----+-----+-----+----------------+-------------+----------------+------
+     930 |   1 |   0 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     940 |   2 |   1 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     950 |   3 |   2 |   0 |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     960 |   4 |   3 |   1 |   0 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+     970 |   5 |   4 |   2 |   1 |   0 |  -- | bubble         | 0  0  0  0  | -              | -
+     980 |   6 |   5 |   3 |   2 |   1 |   0 | LDI R1,5       | 0  0  2  1  | R1=05          | PASS
+     990 |   7 |   6 |   4 |   3 |   2 |   1 | LDI R2,0       | 1  0  0  0  | R2=00          | PASS
+    1000 |   8 |   6 |   4 |  -- |   3 |   2 | ADD R2,R2,R1   | 0  1  0  0  | R2=05          | PASS
+    1010 |   9 |   2 |  -- |   4 |  -- |   3 | ADDI R1,255    | 0  0  0  0  | R1=04          | PASS
+    1020 |  10 |   3 |  -- |  -- |   4 |  -- | bubble         | 0  0  0  0  | -              | -
+    1030 |  11 |   4 |   2 |  -- |  -- |   4 | BNZ 2          | 0  0  0  0  | none           | PASS
+    1040 |  12 |   5 |   3 |   2 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1050 |  13 |   6 |   4 |   3 |   2 |  -- | bubble         | 1  0  0  0  | -              | -
+    1060 |  14 |   6 |   4 |  -- |   3 |   2 | ADD R2,R2,R1   | 0  1  0  0  | R2=09          | PASS
+    1070 |  15 |   2 |  -- |   4 |  -- |   3 | ADDI R1,255    | 0  0  0  0  | R1=03          | PASS
+    1080 |  16 |   3 |  -- |  -- |   4 |  -- | bubble         | 0  0  0  0  | -              | -
+    1090 |  17 |   4 |   2 |  -- |  -- |   4 | BNZ 2          | 0  0  0  0  | none           | PASS
+    1100 |  18 |   5 |   3 |   2 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1110 |  19 |   6 |   4 |   3 |   2 |  -- | bubble         | 1  0  0  0  | -              | -
+    1120 |  20 |   6 |   4 |  -- |   3 |   2 | ADD R2,R2,R1   | 0  1  0  0  | R2=0c          | PASS
+    1130 |  21 |   2 |  -- |   4 |  -- |   3 | ADDI R1,255    | 0  0  0  0  | R1=02          | PASS
+    1140 |  22 |   3 |  -- |  -- |   4 |  -- | bubble         | 0  0  0  0  | -              | -
+    1150 |  23 |   4 |   2 |  -- |  -- |   4 | BNZ 2          | 0  0  0  0  | none           | PASS
+    1160 |  24 |   5 |   3 |   2 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1170 |  25 |   6 |   4 |   3 |   2 |  -- | bubble         | 1  0  0  0  | -              | -
+    1180 |  26 |   6 |   4 |  -- |   3 |   2 | ADD R2,R2,R1   | 0  1  0  0  | R2=0e          | PASS
+    1190 |  27 |   2 |  -- |   4 |  -- |   3 | ADDI R1,255    | 0  0  0  0  | R1=01          | PASS
+    1200 |  28 |   3 |  -- |  -- |   4 |  -- | bubble         | 0  0  0  0  | -              | -
+    1210 |  29 |   4 |   2 |  -- |  -- |   4 | BNZ 2          | 0  0  0  0  | none           | PASS
+    1220 |  30 |   5 |   3 |   2 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1230 |  31 |   6 |   4 |   3 |   2 |  -- | bubble         | 1  0  0  0  | -              | -
+    1240 |  32 |   6 |   4 |  -- |   3 |   2 | ADD R2,R2,R1   | 0  0  0  0  | R2=0f          | PASS
+    1250 |  33 |   7 |   5 |   4 |  -- |   3 | ADDI R1,255    | 0  1  0  0  | R1=00          | PASS
+    1260 |  34 |   7 |  -- |   5 |   4 |  -- | bubble         | 0  0  0  0  | -              | -
+    1270 |  35 |   8 |  -- |  -- |   5 |   4 | BNZ 2          | 0  0  0  0  | none           | PASS
+    1280 |  36 |   9 |   7 |  -- |  -- |   5 | BZ 7           | 0  1  0  0  | none           | PASS
+    1290 |  37 |   9 |  -- |   7 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1300 |  38 |  10 |  -- |  -- |   7 |  -- | bubble         | 0  0  0  0  | -              | -
+    1310 |  39 |  11 |   9 |  -- |  -- |   7 | JMP 9          | 0  0  0  0  | none           | PASS
+    1320 |  40 |  12 |  10 |   9 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1330 |  41 |  13 |  11 |  10 |   9 |  -- | bubble         | 1  0  2  2  | -              | -
+    1340 |  42 |  13 |  11 |  -- |  10 |   9 | LDI R4,1       | 0  0  0  0  | R4=01          | PASS
+    1350 |  43 |  14 |  12 |  11 |  -- |  10 | SUB R5,R4,R4   | 0  1  0  0  | R5=00          | PASS
+    1360 |  44 |  14 |  -- |  12 |  11 |  -- | bubble         | 0  1  0  0  | -              | -
+    1370 |  45 |  14 |  -- |  -- |  12 |  11 | BNZ 6          | 0  1  0  0  | none           | PASS
+    1380 |  46 |  14 |  -- |  -- |  -- |  12 | HLT            | 0  1  0  0  | none           | PASS
+    1385 | PASS | HLT retired in cycle 46 = 4 + 23 + 19 bubbles
+    1435 | PASS | drained: 5 cycles after HLT, no retirement, PC frozen at 14, halted = 1
+    1441 | PASS | final R2 (5 + 4 + 3 + 2 + 1) = 0f
+    1441 | PASS | final R1 (counter) = 00
+    1441 | PASS | final R3 (99 and 77 never ran) = 00
+    1441 | PASS | final R6 (after HLT never ran) = 00
+    1441 | PASS | PC frozen at HLT + 1 (+ 1 with IF2) = 0e
+    1441 | PASS | final Zero = 1
+
+  --- prog_wrap.mem: 5 retirements expected, HLT expected in cycle 13 ---
+  time  | cyc | IF  | ID  | EX  | MEM | WB  | retiring       | st fl fA fB | WB write       | check
+  ------+-----+-----+-----+-----+-----+-----+----------------+-------------+----------------+------
+    1460 |   1 |   0 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1470 |   2 |   1 |  -- |  -- |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1480 |   3 |   2 |   0 |  -- |  -- |  -- | bubble         | 0  1  0  0  | -              | -
+    1490 |   4 | 254 |  -- |   0 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1500 |   5 | 255 |  -- |  -- |   0 |  -- | bubble         | 0  0  0  0  | -              | -
+    1510 |   6 |   0 | 254 |  -- |  -- |   0 | BNZ 254        | 0  0  0  0  | none           | PASS
+    1520 |   7 |   1 | 255 | 254 |  -- |  -- | bubble         | 0  0  0  0  | -              | -
+    1530 |   8 |   2 |   0 | 255 | 254 |  -- | bubble         | 1  0  0  0  | -              | -
+    1540 |   9 |   2 |   0 |  -- | 255 | 254 | LDI R1,7       | 0  0  0  0  | R1=07          | PASS
+    1550 |  10 |   3 |   1 |   0 |  -- | 255 | SUB R3,R3,R3   | 0  1  1  0  | R3=00          | PASS
+    1560 |  11 |   3 |  -- |   1 |   0 |  -- | bubble         | 0  1  0  0  | -              | -
+    1570 |  12 |   3 |  -- |  -- |   1 |   0 | BNZ 254        | 0  1  0  0  | none           | PASS
+    1580 |  13 |   3 |  -- |  -- |  -- |   1 | HLT            | 0  1  0  0  | none           | PASS
+    1585 | PASS | HLT retired in cycle 13 = 4 + 5 + 4 bubbles
+    1635 | PASS | drained: 5 cycles after HLT, no retirement, PC frozen at 3, halted = 1
+    1641 | PASS | final R1 (address 254) = 07
+    1641 | PASS | final Zero (SUB R3,R3,R3) = 1
+
+  --- reset while a ST is in MEM ---
+    1725 | info | ST R2,[R1] is in MEM in cycle 7; reset is asserted now
+    1731 | PASS | M[80] not written by the abandoned ST = 00
+
+  --- reset after HLT ---
+    1905 | PASS | halted cleared by reset = 0
+    1905 | PASS | PC after reset = 00
+  Part 1: 115 directed checks, 0 errors so far
+
+PART 2: lockstep against isa_reference_model (independent ISA model)
+  6 directed programs in lockstep: 210 comparisons, 0 errors so far
+  300 random programs (seed 5e203519), up to 64 retirements each ...
+  random programs done: 52079 lockstep comparisons, 25604 invariant checks
+
+  coverage goals (each must be > 0)
+    forward A from MEM :    632    forward A from WB :    468
+    forward B from MEM :    379    forward B from WB :    282
+    RF bypass (dist 3) :    602    flag stall        :    934
+    load-use, port A   :     74    load-use, port B  :     35
+    JMP taken          :    947    HLT retired       :     49
+    BZ taken / not     : 941 / 339
+    BNZ taken / not    : 1139 / 345
+    LD / ST retired    : 1080 / 950
+    SHL/SHR, ADDI      : 697, 818
+    PC wrap 255 -> 0   :      1    cycles with C = 1 :   3653
+  PASS | every coverage goal reached
+
+============================================================================
+PASS: tb_cpu (Vu Quoc Anh, SE203519) 115 directed + 52079 lockstep + 25604 invariant checks, 0 errors

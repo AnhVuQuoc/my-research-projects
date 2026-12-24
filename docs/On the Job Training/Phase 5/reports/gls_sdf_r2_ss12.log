@@ -1,0 +1,10 @@
+SDF GLS: run_r2_base, corner max_ss_100C_1v60, clock 12 ns, SDF risc8_soc_top__max_ss_100C_1v60.sdf
+SDF messages: 0
+[830516105] uart_tx line 1: "P5 OK!"
+[1663892105] uart_tx line 2: "A0=077"
+[1666683600] gpio_out = 77 (expected 77 +- 0)
+[2547080105] uart_tx line 3: "A0=193"
+[2622192000] gpio_out = 193 (expected 193 +- 0)
+[3102192000] gpio_out = 194 (expected 194 +- 0)
+PASS: tb_soc, P5 SoC system test (Vu Quoc Anh, SE203519)
+exit=0

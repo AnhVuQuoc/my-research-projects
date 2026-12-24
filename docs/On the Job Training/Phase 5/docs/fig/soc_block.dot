@@ -1,0 +1,52 @@
+digraph soc {
+  graph [rankdir=TB, fontname="Inter", fontsize=11, nodesep=0.3, ranksep=0.32, bgcolor="white", pad=0.2];
+  node  [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555", fontname="Inter", fontsize=10, margin="0.12,0.06"];
+  edge  [color="#444444", fontname="Inter", fontsize=9, arrowsize=0.7];
+
+  rom  [label="prog_rom\n(decoder + OR plane, ASIC)\nhoặc IMEM RAM (PYNQ)", fillcolor="#ffffff"];
+  rst  [label="reset_sync\nrst_n → rst_n_sync", fillcolor="#ffffff"];
+  subgraph cluster_soc {
+    label="risc8_soc (Rev 2)"; fontname="Inter"; fontsize=11; color="#888888"; style="rounded";
+    icg  [label="clock_gate (Rev 2)\nICG sky130 dlclkp_1\nclk → cpu_clk", fillcolor="#fff4d6"];
+    cpu  [label="cpu_core (Phase 4)\nIF1 → IF2 (Rev 2) → ID EX MEM WB\nforwarding, ngắt, WFI, cg_idle\ncổng dữ liệu dreq/ddone + freeze", fillcolor="#e8eef6"];
+    axim [label="axil_master (CPU)\nmaster 0", fillcolor="#e8eef6"];
+    dma  [label="dma8 (Rev 2)\naxil_master riêng\nmaster 1", fillcolor="#fff4d6"];
+    arb  [label="axil_arbiter (Rev 2)\nround robin, không mất clock\nghi và đọc phân xử riêng", fillcolor="#fff4d6"];
+    xbar [ordering=out, label="axil_interconnect\ngiải mã + default slave (DECERR)\nRev 2: W trước AW, timeout 32,\ncô lập slave treo (SLVERR)", fillcolor="#e8eef6"];
+    ram  [label="axil_ram\n0x00–0x0F (16 B)"];
+    tadc [label="axil_tadc = axil2reg8\n+ timer_adc8_top (Phase 3)\n0x10–0x1F"];
+    brg  [label="axil2apb\ncầu AXI → APB\n0xC0–0xFF"];
+    dregs [label="thanh ghi dma8\n0xC0 SRC, 0xC4 DST\n0xC8 LEN, 0xCC CTRL", fillcolor="#fff4d6"];
+    sys  [label="apb_sysctl (Rev 2)\n0xD0 IRQ_STAT, 0xD4 IRQ_EN\n0xD8 ERR_INFO, 0xDC ERR_ADDR", fillcolor="#fff4d6"];
+    gpio [label="apb_gpio\n0xE0 OUT, 0xE4 IN"];
+    uart [label="apb_uart = uart8_cpu_if (P4)\n0xF0 TX, 0xF4 STATUS\n0xF8 RX, 0xFC IRQ_EN"];
+  }
+  {rank=same; rom; rst;}
+  rom -> cpu [label="instr[15:0]"];
+  cpu -> rom [label="pc[7:0]", style=dashed];
+  rst -> cpu [style=dashed, label="rst_n_sync"];
+  icg -> cpu [label="cpu_clk", style=dashed];
+  cpu -> icg [label="cg_idle", style=dotted, constraint=false];
+  cpu -> axim [label="dreq, dwe, daddr, dwdata\n/ ddone, drdata"];
+  axim -> arb [label="AXI4-Lite", penwidth=2];
+  dma -> arb [label="AXI4-Lite", penwidth=2];
+  arb -> xbar [label="AXI4-Lite\nAW W B AR R", penwidth=2];
+  xbar -> ram  [label="slave 0", penwidth=2];
+  xbar -> tadc [label="slave 1", penwidth=2];
+  xbar -> brg  [label="slave 2", penwidth=2];
+  brg -> dregs [label="APB"];
+  brg -> sys [label="APB"];
+  brg -> gpio [label="APB"];
+  brg -> uart [label="APB"];
+  dregs -> dma [style=dotted, constraint=false];
+  tadc -> sys [label="irq_tadc", style=dashed, constraint=false];
+  uart -> sys [label="irq_uart", style=dashed, constraint=false];
+  xbar -> sys [label="lỗi bus, timeout", style=dashed, constraint=false];
+  sys -> cpu [label="irq (vector 0x10)", style=dashed, constraint=false];
+
+  pins_adc  [label="chân ADC: adc_sample,\nadc_ch[1:0], adc_dac[7:0] → AFE\n← adc_cmp", shape=note, fillcolor="#ffffff"];
+  pins_uart [label="uart_rx / uart_tx", shape=note, fillcolor="#ffffff"];
+  pins_gpio [label="gpio_out[7:0] (LED)\ngpio_in[7:0] (nút, công tắc)", shape=note, fillcolor="#ffffff"];
+  pins_pwm  [label="pwm_out", shape=note, fillcolor="#ffffff"];
+  tadc -> pins_adc; tadc -> pins_pwm; uart -> pins_uart; gpio -> pins_gpio;
+}

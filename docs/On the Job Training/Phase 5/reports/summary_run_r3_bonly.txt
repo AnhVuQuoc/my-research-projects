@@ -1,0 +1,25 @@
+
+Signoff summary for runs/run_r3_bonly  (timing at 'tt' corners)
+--------------------------------------------------------------
+Setup worst slack (ns)            3.936   target >= 0      PASS
+Setup TNS (ns)                    0.000   target = 0       PASS
+Hold worst slack (ns)             0.268   target >= 0      PASS
+Hold TNS (ns)                     0.000   target = 0       PASS
+Clock skew, real (ns)             1.153   target <= 0.100  FAIL
+Routing DRC errors                0.000   target = 0       PASS
+Magic DRC errors                  0.000   target = 0       PASS
+KLayout DRC errors                0.000   target = 0       PASS
+LVS errors                        0.000   target = 0       PASS
+Antenna violating nets            6.000   target = 0       FAIL
+--------------------------------------------------------------
+For information, 'ss' corners: setup WNS -1.373 ns, hold WNS 0.630 ns
+--------------------------------------------------------------
+Instances                          6404
+Core area (um^2)                94445.6
+Utilization                    0.629233
+Die box (um)               0.0 0.0 318.58 329.3
+--------------------------------------------------------------
+SIGNOFF: NOT CLEAN - fix the FAIL lines
+GDSII: runs/run_r3_bonly/final/gds/risc8_soc_top.gds
+Rev 3: flip-flop skew from reports/skew_run_r3_bonly_tt.txt (make skew):
+  Flip-flop to flip-flop skew (max - min arrival): 0.240 ns

@@ -1,0 +1,9 @@
+Clock arrival per branch, run_r3_c12, ss corner (ns, SPEF, propagated clock)
+branch                      sinks      min      max   spread
+CPU, gated clock              255    2.019    2.173    0.153
+bus, always on ICG            757    2.141    2.613    0.472
+ICG cells (CLK pin)             2    0.388    0.393    0.006
+
+Flip-flop to flip-flop skew (max - min arrival): 0.593 ns
+  earliest _7949_/CLK 2.019, latest _7671_/CLK 2.613
+(an upper bound: the real skew of a timing path is between its two flip-flops only)

@@ -1,0 +1,11 @@
+Timing after routing by corner (ns), clock period 10.00 ns (100 MHz)
+corner                setup WNS  setup TNS  hold WNS    skew  Fmax MHz
+nom_tt_025C_1v80          4.235      0.000     0.255   0.874     173.5
+min_tt_025C_1v80          4.312      0.000     0.253   0.853     175.8
+max_tt_025C_1v80          4.147      0.000     0.261   0.902     170.9
+nom_ff_n40C_1v95          5.694      0.000     0.130   0.599     232.2
+min_ff_n40C_1v95          5.732      0.000     0.129   0.585     234.3
+max_ff_n40C_1v95          5.655      0.000     0.135   0.619     230.2
+nom_ss_100C_1v60         -1.309    -94.856     0.612   1.541      88.4
+min_ss_100C_1v60         -1.117    -74.494     0.609   1.507      90.0
+max_ss_100C_1v60         -1.534   -118.799     0.621   1.585      86.7

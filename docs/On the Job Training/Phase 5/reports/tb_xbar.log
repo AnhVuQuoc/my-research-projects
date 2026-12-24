@@ -1,0 +1,15 @@
+Phase A: 756 writes (249 W first, 234 AW first), 744 reads, 358 DECERR, 178 SLVERR, 0 errors
+Phase B: 400 writes and 400 reads in parallel, 0 errors so far
+XB m      check: 932 writes, 969 reads, 178 SLVERR, 358 DECERR, 9176 busy clocks (4.8 per transfer), 0 protocol errors
+XB slave  check: 429 writes, 360 reads, 0 SLVERR, 0 DECERR, 3626 busy clocks (4.5 per transfer), 0 protocol errors
+XB slave  check: 89 writes, 169 reads, 16 SLVERR, 0 DECERR, 1198 busy clocks (4.6 per transfer), 0 protocol errors
+XB slave  check: 220 writes, 276 reads, 162 SLVERR, 0 DECERR, 2481 busy clocks (5.0 per transfer), 0 protocol errors
+XB APB    check: 496 transfers, 162 PSLVERR, 0 wait clocks, 0 protocol errors
+[112545000] PROTOCOL ERROR (XB slave): AWVALID dropped before AWREADY
+[112545000] PROTOCOL ERROR (XB slave): WVALID dropped before WREADY
+Phase C1: TADC hangs on AW -> SLVERR after 38 clocks, iso = 010
+Phase C2: RAM hangs on R  -> SLVERR after 35 clocks, iso = 011
+Phase C3: APB hangs on B  -> SLVERR after 39 clocks, iso = 111
+Phase C: master port clean (0 protocol errors), 0 errors so far
+PASS: tb_xbar, generic AXI4-Lite master on the fabric (Vu Quoc Anh, SE203519)
+tb/tb_xbar.v:422: $finish called at 113550000 (1ps)

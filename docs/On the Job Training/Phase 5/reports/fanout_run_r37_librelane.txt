@@ -1,0 +1,2 @@
+runs/run_r37: 0 max fanout violations (limit 10, SDC set_max_fanout)
+  pin                                   cell        fanout  logic  diode  kind

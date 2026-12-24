@@ -1,0 +1,26 @@
+./scripts/signoff_summary runs/run_r3 || true
+
+Signoff summary for runs/run_r3  (timing at 'tt' corners)
+--------------------------------------------------------------
+Setup worst slack (ns)            3.806   target >= 0      PASS
+Setup TNS (ns)                    0.000   target = 0       PASS
+Hold worst slack (ns)             0.235   target >= 0      PASS
+Hold TNS (ns)                     0.000   target = 0       PASS
+Clock skew, real (ns)             0.832   target <= 0.100  FAIL
+Routing DRC errors                0.000   target = 0       PASS
+Magic DRC errors                  0.000   target = 0       PASS
+KLayout DRC errors                0.000   target = 0       PASS
+LVS errors                        0.000   target = 0       PASS
+Antenna violating nets            0.000   target = 0       PASS
+--------------------------------------------------------------
+For information, 'ss' corners: setup WNS -1.633 ns, hold WNS 0.612 ns
+--------------------------------------------------------------
+Instances                         15322
+Core area (um^2)                93329.5
+Utilization                    0.696362
+Die box (um)               0.0 0.0 317.845 328.565
+--------------------------------------------------------------
+SIGNOFF: NOT CLEAN - fix the FAIL lines
+GDSII: runs/run_r3/final/gds/risc8_soc_top.gds
+Rev 3: flip-flop skew from reports/skew_run_r3_tt.txt (make skew):
+  Flip-flop to flip-flop skew (max - min arrival): 0.229 ns

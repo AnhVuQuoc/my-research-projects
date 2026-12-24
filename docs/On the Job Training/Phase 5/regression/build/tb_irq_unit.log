@@ -1,0 +1,29 @@
+============================================================================
+ tb_irq_unit : interrupt entry, RETI, EI, DI, WFI
+ Student: Vu Quoc Anh | Roll number: SE203519
+============================================================================
+PART 1: truth table, 128 input combinations x IE x sleeping = 512 rows
+  irq idv stall br halt reti wfi | IE sl | take reti_go sleep
+   0   1    0    0   0    0    1  |  0  0 |  0      0       1
+   0   1    0    0   1    0    0  |  0  0 |  0      0       0
+   1   0    0    0   0    0    0  |  0  0 |  0      0       0
+   1   1    0    0   0    0    0  |  0  0 |  0      0       0
+   1   1    1    0   0    0    0  |  0  0 |  0      0       0
+   0   1    0    0   0    0    1  |  1  0 |  0      0       1
+   0   1    0    0   1    0    0  |  1  0 |  0      0       0
+   1   0    0    0   0    0    0  |  1  0 |  0      0       0
+   1   1    0    0   0    0    0  |  1  0 |  1      0       0
+   1   1    1    0   0    0    0  |  1  0 |  1      0       0
+   0   1    0    0   0    0    1  |  0  1 |  0      0       1
+   0   1    0    0   1    0    0  |  0  1 |  0      0       1
+   1   0    0    0   0    0    0  |  0  1 |  0      0       0
+   1   1    0    0   0    0    0  |  0  1 |  0      0       0
+   1   1    1    0   0    0    0  |  0  1 |  0      0       0
+   0   1    0    0   0    0    1  |  1  1 |  0      0       1
+   0   1    0    0   1    0    0  |  1  1 |  0      0       1
+   1   0    0    0   0    0    0  |  1  1 |  1      0       0
+   1   1    0    0   0    0    0  |  1  1 |  1      0       0
+   1   1    1    0   0    0    0  |  1  1 |  1      0       0
+PART 2: 20,000 random clocks against the sequential model
+  coverage: takes while running 1194, takes from sleep 198, RETI 781
+PASS: tb_irq_unit (Vu Quoc Anh, SE203519) 512 truth-table rows + 20000 random clocks, 20512 checks, 0 errors

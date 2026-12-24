@@ -1,0 +1,53 @@
+  0  8EF0          LDI  R7, 0xF0          ; TXDATA address
+  1  8CF1          LDI  R6, 0xF1          ; STATUS address
+  2  8AF2          LDI  R5, 0xF2          ; RXDATA address
+  3  8000          LDI  R0, 0x00          ; RAM base (R0 is a normal register here)
+  4  8600          LDI  R3, 0x00
+  5  9601          ADDI R3, 0x01          ; R3 = 1 (TX busy mask)       tests ADDI
+  6  8227          LDI  R1, 0x27
+  7  8428          LDI  R2, 0x28
+  8  1850          ADD  R4, R1, R2
+  9  A580  wait1:  LD   R2, [R6]          ; read STATUS
+ 10  3498          AND  R2, R2, R3        ; keep TX busy, sets Z         tests AND
+ 11  E009          BNZ  wait1             ; busy: wait                   tests BNZ
+ 12  B9C0          ST   R4, [R7]          ; send                         tests ST
+ 13  8250          LDI  R1, 0x50
+ 14  8405          LDI  R2, 0x05
+ 15  2850          SUB  R4, R1, R2
+ 16  A580  wait2:  LD   R2, [R6]
+ 17  3498          AND  R2, R2, R3
+ 18  E010          BNZ  wait2
+ 19  B9C0          ST   R4, [R7]
+ 20  8242          LDI  R1, 0x42
+ 21  7840          SHR  R4, R1
+ 22  A580  wait3:  LD   R2, [R6]
+ 23  3498          AND  R2, R2, R3
+ 24  E016          BNZ  wait3
+ 25  B9C0          ST   R4, [R7]
+ 26  8208          LDI  R1, 0x08
+ 27  8405          LDI  R2, 0x05
+ 28  4850          OR   R4, R1, R2
+ 29  A580  wait4:  LD   R2, [R6]
+ 30  3498          AND  R2, R2, R3
+ 31  E01D          BNZ  wait4
+ 32  B9C0          ST   R4, [R7]
+ 33  820F          LDI  R1, 0x0F
+ 34  8405          LDI  R2, 0x05
+ 35  5850          XOR  R4, R1, R2
+ 36  A580  wait5:  LD   R2, [R6]
+ 37  3498          AND  R2, R2, R3
+ 38  E024          BNZ  wait5
+ 39  B9C0          ST   R4, [R7]
+ 40  8201  echo:   LDI  R1, 0x01
+ 41  6240          SHL  R1, R1            ; R1 = 0x02 (RX valid mask)    tests SHL
+ 42  A580          LD   R2, [R6]          ; read STATUS
+ 43  3488          AND  R2, R2, R1
+ 44  D028          BZ   echo              ; nothing received: wait       tests BZ
+ 45  A940          LD   R4, [R5]          ; read RX byte (clears RX valid)
+ 46  B800          ST   R4, [R0]          ; RAM[0] = byte
+ 47  A800          LD   R4, [R0]          ; read it back from RAM        tests LD (RAM)
+ 48  A580  wait6:  LD   R2, [R6]
+ 49  3498          AND  R2, R2, R3
+ 50  E030          BNZ  wait6
+ 51  B9C0          ST   R4, [R7]          ; echo it
+ 52  C028          JMP  echo              ;                              tests JMP

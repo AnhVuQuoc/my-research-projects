@@ -1,0 +1,10 @@
+VCD info: dumpfile tb_risc8_uart.vcd opened for output.
+[928000] uart_tx -> 0x4f 'O'
+[1733000] uart_tx -> 0x4b 'K'
+[2538000] uart_tx -> 0x21 '!'
+[3343000] uart_tx -> 0x0d '.'
+[4148000] uart_tx -> 0x0a '.'
+[6468000] uart_tx -> 0x41 'A'
+[8868000] uart_tx -> 0x7a 'z'
+TEST PASSED
+tb/tb_risc8_uart.v:176: $finish called at 9650000 (1ps)

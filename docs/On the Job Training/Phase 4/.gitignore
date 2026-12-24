@@ -1,0 +1,7 @@
+runs/
+sim/
+vivado/
+vivado_fpga/
+scripts/signoff_summary
+phase3_regression/build/
+*.vcd

@@ -75,7 +75,14 @@ report.
 | Project | Summary | Report |
 |---|---|---|
 | [8-bit RISC SoC with Timer & ADC](docs/On%20the%20Job%20Training/Phase%203) | 8-bit RISC CPU controls a peripheral featuring 8-bit timer and SAR ADC, stores the data (FIFO) and raises an interrupt when there is work for the CPU | [Source](docs/On%20the%20Job%20Training/Phase%203) |
+
+### Phase 4
+
+| Project | Summary | Report |
+|---|---|---|
+| [8-bit RISC SoC with UART](docs/On%20the%20Job%20Training/Phase%204/) | 8-bit RISC SoC integrated with UART peripheral, regression suite, FPGA synthesis/implementation (Vivado), and physical layout flow | [Source](docs/On%20the%20Job%20Training/Phase%204/) |
 ---
+
 
 ## Repository layout
 

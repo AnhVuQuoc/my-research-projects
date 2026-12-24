@@ -1,0 +1,13 @@
+M1 overrun keeps the new byte                 CAUGHT (3 errors)
+M2 W1C clears the wrong flag                  CAUGHT (3 errors)
+M3 THR starts while the shifter is busy       CAUGHT (timeout)
+M4 write accepted only when THR empty         CAUGHT (7 errors)
+M5 IRQ_EN mask ignored for RX                 CAUGHT (1 errors)
+M6 RXDATA read does not clear RX_VALID        CAUGHT (423 errors)
+M7 no start-bit recheck (glitch accepted)     CAUGHT (402 errors)
+M8 sample at the bit edge, not the middle     CAUGHT (timeout)
+M9 no armed flag (break starts frames)        CAUGHT (403 errors)
+M10 framing error not reported                CAUGHT (2 errors)
+M11 TX sends MSB first                        CAUGHT (306 errors)
+M12 TX stop bit is 0                          CAUGHT (1 errors)
+RESULT: 12/12 mutants caught

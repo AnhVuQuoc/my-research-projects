@@ -1,0 +1,36 @@
+==============================================================
+ tb_uart8_cpu_if : UART peripheral (Vu Quoc Anh, SE203519)
+ CPB = 16 clocks per bit, clock 5.0 ns
+==============================================================
+Part 1: directed
+  Part 1 done: 54 checks, 0 errors
+Part 2: random RX (baud error -2%..+2%, random gaps) and TX
+  Part 2 done: 1056 checks, 0 errors
+Part 3: baud-error sweep (40 frames per point, information + check at +-3%)
+  sender baud error  -6.0% : 11 / 40 frames correct
+  sender baud error  -5.5% : 22 / 40 frames correct
+  sender baud error  -5.0% : 40 / 40 frames correct
+  sender baud error  -4.5% : 40 / 40 frames correct
+  sender baud error  -4.0% : 40 / 40 frames correct
+  sender baud error  -3.5% : 40 / 40 frames correct
+  sender baud error  -3.0% : 40 / 40 frames correct
+  sender baud error  -2.5% : 40 / 40 frames correct
+  sender baud error  -2.0% : 40 / 40 frames correct
+  sender baud error  -1.5% : 40 / 40 frames correct
+  sender baud error  -1.0% : 40 / 40 frames correct
+  sender baud error  -0.5% : 40 / 40 frames correct
+  sender baud error  +0.0% : 40 / 40 frames correct
+  sender baud error  +0.5% : 40 / 40 frames correct
+  sender baud error  +1.0% : 40 / 40 frames correct
+  sender baud error  +1.5% : 40 / 40 frames correct
+  sender baud error  +2.0% : 40 / 40 frames correct
+  sender baud error  +2.5% : 40 / 40 frames correct
+  sender baud error  +3.0% : 40 / 40 frames correct
+  sender baud error  +3.5% : 40 / 40 frames correct
+  sender baud error  +4.0% : 40 / 40 frames correct
+  sender baud error  +4.5% : 40 / 40 frames correct
+  sender baud error  +5.0% : 40 / 40 frames correct
+  sender baud error  +5.5% : 40 / 40 frames correct
+  sender baud error  +6.0% : 21 / 40 frames correct
+PASS: tb_uart8_cpu_if (Vu Quoc Anh, SE203519) 1069 checks, 0 errors
+tb/tb_uart8_cpu_if.v:316: $finish called at 1627535000 (1ps)

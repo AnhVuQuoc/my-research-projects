@@ -1,0 +1,26 @@
+lint: clean
+PASS: tb_timer8 (Vu Quoc Anh, SE203519) 20047 cycle checks, 0 errors
+PASS: tb_sar_adc_ctrl (Vu Quoc Anh, SE203519) 512 directed + 3000 random conversions, 14188 checks, 0 errors
+PASS: tb_sync_fifo (Vu Quoc Anh, SE203519) 30060 cycle checks, 0 errors
+PASS: tb_apb_regs8 (Vu Quoc Anh, SE203519) 2041 checks, 0 errors
+PASS: tb_cpu_if (Vu Quoc Anh, SE203519) 17 checks, 0 errors
+PASS: tb_irq_unit (Vu Quoc Anh, SE203519) 512 truth-table rows + 20000 random clocks, 20512 checks, 0 errors
+PASS: tb_cpu (Vu Quoc Anh, SE203519) 115 directed + 52079 lockstep + 22383 invariant checks, 0 errors
+PASS: tb_cpu_irq (Vu Quoc Anh, SE203519) 400 random programs, 146199 lockstep + 70006 invariant checks, 0 errors
+PASS: tb_soc (Vu Quoc Anh, SE203519) 25 checks, 0 errors
+PASS: tb_alu (Vu Quoc Anh, SE203519) 18 directed + 655360 exhaustive checks, 0 errors
+PASS: tb_control_unit (Vu Quoc Anh, SE203519) 24 directed + 32768 exhaustive checks, 0 errors
+PASS: tb_data_memory (Vu Quoc Anh, SE203519) 8 directed + 4256 random checks, 0 errors
+PASS: tb_ex_mem_register (Vu Quoc Anh, SE203519) 3 directed + 2000 random checks, 0 errors
+PASS: tb_flag_register (Vu Quoc Anh, SE203519) 7 directed + 2000 random checks, 0 errors
+PASS: tb_forwarding_unit (Vu Quoc Anh, SE203519) 9 directed + 16384 exhaustive checks, 0 errors
+PASS: tb_halt_unit (Vu Quoc Anh, SE203519) 9 directed + 4000 random checks, 0 errors
+PASS: tb_hazard_unit (Vu Quoc Anh, SE203519) 11 directed + 65536 exhaustive checks, 0 errors
+PASS: tb_id_ex_register (Vu Quoc Anh, SE203519) 5 directed + 2000 random checks, 0 errors
+PASS: tb_instruction_memory (Vu Quoc Anh, SE203519) 9 directed + 256 exhaustive checks, 0 errors
+PASS: tb_instruction_register (Vu Quoc Anh, SE203519) 9 directed + 2000 random checks, 0 errors
+PASS: tb_mem_wb_register (Vu Quoc Anh, SE203519) 3 directed + 2000 random checks, 0 errors
+PASS: tb_mux2 (Vu Quoc Anh, SE203519) 6 directed + 131072 exhaustive checks, 0 errors
+PASS: tb_mux3 (Vu Quoc Anh, SE203519) 5 directed + 100000 random checks, 0 errors
+PASS: tb_program_counter (Vu Quoc Anh, SE203519) 8 directed + 2000 random checks, 0 errors
+PASS: tb_register_file (Vu Quoc Anh, SE203519) 10 directed + 4000 random checks, 0 errors

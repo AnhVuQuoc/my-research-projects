@@ -1,0 +1,57 @@
+  0  C020          JMP  main
+ 16  A940  isr:    LD   R4, [R5]          ; read RX byte (clears RX valid)
+ 17  B800          ST   R4, [R0]          ; RAM[0] = byte
+ 18  A800          LD   R4, [R0]          ; read it back                 tests LD (RAM)
+ 19  A580  isr_w:  LD   R2, [R6]          ; THR full?
+ 20  3498          AND  R2, R2, R3
+ 21  E013          BNZ  isr_w
+ 22  B9C0          ST   R4, [R7]          ; echo it
+ 23  0001          RETI                   ; PC <- EPC, IE <- 1, Z / C restored
+ 32  8EF0  main:   LDI  R7, 0xF0          ; TXDATA address
+ 33  8CF1          LDI  R6, 0xF1          ; STATUS address
+ 34  8AF2          LDI  R5, 0xF2          ; RXDATA address
+ 35  8000          LDI  R0, 0x00          ; RAM base
+ 36  8600          LDI  R3, 0x00
+ 37  9601          ADDI R3, 0x01          ; R3 = 1 (TX full mask)        tests ADDI
+ 38  8227          LDI  R1, 0x27
+ 39  8428          LDI  R2, 0x28
+ 40  1850          ADD  R4, R1, R2
+ 41  A580  wait1:  LD   R2, [R6]
+ 42  3498          AND  R2, R2, R3
+ 43  E029          BNZ  wait1
+ 44  B9C0          ST   R4, [R7]
+ 45  8250          LDI  R1, 0x50
+ 46  8405          LDI  R2, 0x05
+ 47  2850          SUB  R4, R1, R2
+ 48  A580  wait2:  LD   R2, [R6]
+ 49  3498          AND  R2, R2, R3
+ 50  E030          BNZ  wait2
+ 51  B9C0          ST   R4, [R7]
+ 52  8242          LDI  R1, 0x42
+ 53  7840          SHR  R4, R1
+ 54  A580  wait3:  LD   R2, [R6]
+ 55  3498          AND  R2, R2, R3
+ 56  E036          BNZ  wait3
+ 57  B9C0          ST   R4, [R7]
+ 58  8208          LDI  R1, 0x08
+ 59  8405          LDI  R2, 0x05
+ 60  4850          OR   R4, R1, R2
+ 61  A580  wait4:  LD   R2, [R6]
+ 62  3498          AND  R2, R2, R3
+ 63  E03D          BNZ  wait4
+ 64  B9C0          ST   R4, [R7]
+ 65  820F          LDI  R1, 0x0F
+ 66  8405          LDI  R2, 0x05
+ 67  5850          XOR  R4, R1, R2
+ 68  A580  wait5:  LD   R2, [R6]
+ 69  3498          AND  R2, R2, R3
+ 70  E044          BNZ  wait5
+ 71  B9C0          ST   R4, [R7]
+ 72  8201          LDI  R1, 0x01
+ 73  6240          SHL  R1, R1            ; R1 = 0x02                    tests SHL
+ 74  7240          SHR  R1, R1            ; R1 = 0x01 = IRQ_EN.RX
+ 75  84F3          LDI  R2, 0xF3          ; IRQ_EN address
+ 76  B280          ST   R1, [R2]
+ 77  0002          EI
+ 78  0004  sleep:  WFI                    ; wait for a byte
+ 79  C04E          JMP  sleep             ;                              tests JMP

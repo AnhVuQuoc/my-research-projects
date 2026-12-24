@@ -1,0 +1,820 @@
+
+==================== SETUP: 5 worst paths (D43) ====================
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3197_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2045_/A (sky130_fd_sc_hd__clkinv_1)
+    32    0.07    1.26    2.01    5.31 v _2045_/Y (sky130_fd_sc_hd__clkinv_1)
+                                         _1275_ (net)
+                  1.26    0.00    5.31 v _2286_/A (sky130_fd_sc_hd__nor4_1)
+     8    0.02    0.81    1.01    6.32 ^ _2286_/Y (sky130_fd_sc_hd__nor4_1)
+                                         _0542_ (net)
+                  0.81    0.00    6.32 ^ _1784_/B1 (sky130_fd_sc_hd__o21ai_0)
+     1    0.00    0.16    0.18    6.50 v _1784_/Y (sky130_fd_sc_hd__o21ai_0)
+                                         _1142_ (net)
+                  0.16    0.00    6.50 v _1785_/B1 (sky130_fd_sc_hd__o211ai_1)
+     1    0.00    0.14    0.13    6.63 ^ _1785_/Y (sky130_fd_sc_hd__o211ai_1)
+                                         _0014_ (net)
+                  0.14    0.00    6.63 ^ _3197_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  6.63   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _3197_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                         -0.06    4.69   library setup time
+                                  4.69   data required time
+-----------------------------------------------------------------------------
+                                  4.69   data required time
+                                 -6.63   data arrival time
+-----------------------------------------------------------------------------
+                                 -1.94   slack (VIOLATED)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3196_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2045_/A (sky130_fd_sc_hd__clkinv_1)
+    32    0.07    1.26    2.01    5.31 v _2045_/Y (sky130_fd_sc_hd__clkinv_1)
+                                         _1275_ (net)
+                  1.26    0.00    5.31 v _2286_/A (sky130_fd_sc_hd__nor4_1)
+     8    0.02    0.81    1.01    6.32 ^ _2286_/Y (sky130_fd_sc_hd__nor4_1)
+                                         _0542_ (net)
+                  0.81    0.00    6.32 ^ _2288_/C1 (sky130_fd_sc_hd__o221ai_1)
+     1    0.00    0.18    0.24    6.56 v _2288_/Y (sky130_fd_sc_hd__o221ai_1)
+                                         _0544_ (net)
+                  0.18    0.00    6.56 v _2299_/A (sky130_fd_sc_hd__nand2_1)
+     1    0.00    0.06    0.09    6.64 ^ _2299_/Y (sky130_fd_sc_hd__nand2_1)
+                                         _0013_ (net)
+                  0.06    0.00    6.64 ^ _3196_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  6.64   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _3196_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                         -0.04    4.71   library setup time
+                                  4.71   data required time
+-----------------------------------------------------------------------------
+                                  4.71   data required time
+                                 -6.64   data arrival time
+-----------------------------------------------------------------------------
+                                 -1.94   slack (VIOLATED)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3206_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2045_/A (sky130_fd_sc_hd__clkinv_1)
+    32    0.07    1.26    2.01    5.31 v _2045_/Y (sky130_fd_sc_hd__clkinv_1)
+                                         _1275_ (net)
+                  1.26    0.00    5.31 v _2286_/A (sky130_fd_sc_hd__nor4_1)
+     8    0.02    0.81    1.01    6.32 ^ _2286_/Y (sky130_fd_sc_hd__nor4_1)
+                                         _0542_ (net)
+                  0.81    0.00    6.32 ^ _1890_/D1 (sky130_fd_sc_hd__o2111ai_1)
+     1    0.00    0.18    0.20    6.51 v _1890_/Y (sky130_fd_sc_hd__o2111ai_1)
+                                         _1216_ (net)
+                  0.18    0.00    6.51 v _1891_/C (sky130_fd_sc_hd__nand3_1)
+     1    0.00    0.07    0.12    6.64 ^ _1891_/Y (sky130_fd_sc_hd__nand3_1)
+                                         _0008_ (net)
+                  0.07    0.00    6.64 ^ _3206_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  6.64   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _3206_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                         -0.04    4.71   library setup time
+                                  4.71   data required time
+-----------------------------------------------------------------------------
+                                  4.71   data required time
+                                 -6.64   data arrival time
+-----------------------------------------------------------------------------
+                                 -1.93   slack (VIOLATED)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3204_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2045_/A (sky130_fd_sc_hd__clkinv_1)
+    32    0.07    1.26    2.01    5.31 v _2045_/Y (sky130_fd_sc_hd__clkinv_1)
+                                         _1275_ (net)
+                  1.26    0.00    5.31 v _2286_/A (sky130_fd_sc_hd__nor4_1)
+     8    0.02    0.81    1.01    6.32 ^ _2286_/Y (sky130_fd_sc_hd__nor4_1)
+                                         _0542_ (net)
+                  0.81    0.00    6.32 ^ _1906_/B1 (sky130_fd_sc_hd__o21ai_0)
+     1    0.00    0.16    0.18    6.50 v _1906_/Y (sky130_fd_sc_hd__o21ai_0)
+                                         _1229_ (net)
+                  0.16    0.00    6.50 v _1907_/C (sky130_fd_sc_hd__nand3_1)
+     1    0.00    0.06    0.12    6.62 ^ _1907_/Y (sky130_fd_sc_hd__nand3_1)
+                                         _0006_ (net)
+                  0.06    0.00    6.62 ^ _3204_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  6.62   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _3204_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                         -0.04    4.71   library setup time
+                                  4.71   data required time
+-----------------------------------------------------------------------------
+                                  4.71   data required time
+                                 -6.62   data arrival time
+-----------------------------------------------------------------------------
+                                 -1.91   slack (VIOLATED)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3200_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2045_/A (sky130_fd_sc_hd__clkinv_1)
+    32    0.07    1.26    2.01    5.31 v _2045_/Y (sky130_fd_sc_hd__clkinv_1)
+                                         _1275_ (net)
+                  1.26    0.00    5.31 v _2286_/A (sky130_fd_sc_hd__nor4_1)
+     8    0.02    0.81    1.01    6.32 ^ _2286_/Y (sky130_fd_sc_hd__nor4_1)
+                                         _0542_ (net)
+                  0.81    0.00    6.32 ^ _1816_/A1 (sky130_fd_sc_hd__a32oi_1)
+     1    0.00    0.16    0.18    6.50 v _1816_/Y (sky130_fd_sc_hd__a32oi_1)
+                                         _1168_ (net)
+                  0.16    0.00    6.50 v _1817_/B (sky130_fd_sc_hd__nand2_1)
+     1    0.00    0.05    0.10    6.59 ^ _1817_/Y (sky130_fd_sc_hd__nand2_1)
+                                         _0017_ (net)
+                  0.05    0.00    6.59 ^ _3200_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  6.59   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _3200_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                         -0.04    4.71   library setup time
+                                  4.71   data required time
+-----------------------------------------------------------------------------
+                                  4.71   data required time
+                                 -6.59   data arrival time
+-----------------------------------------------------------------------------
+                                 -1.89   slack (VIOLATED)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _2933_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2933_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  3.30   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _2933_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -0.83    3.92   library recovery time
+                                  3.92   data required time
+-----------------------------------------------------------------------------
+                                  3.92   data required time
+                                 -3.30   data arrival time
+-----------------------------------------------------------------------------
+                                  0.62   slack (MET)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _2934_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2934_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  3.30   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _2934_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -0.83    3.92   library recovery time
+                                  3.92   data required time
+-----------------------------------------------------------------------------
+                                  3.92   data required time
+                                 -3.30   data arrival time
+-----------------------------------------------------------------------------
+                                  0.62   slack (MET)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _2935_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2935_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  3.30   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _2935_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -0.83    3.92   library recovery time
+                                  3.92   data required time
+-----------------------------------------------------------------------------
+                                  3.92   data required time
+                                 -3.30   data arrival time
+-----------------------------------------------------------------------------
+                                  0.62   slack (MET)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _2936_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2936_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  3.30   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _2936_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -0.83    3.92   library recovery time
+                                  3.92   data required time
+-----------------------------------------------------------------------------
+                                  3.92   data required time
+                                 -3.30   data arrival time
+-----------------------------------------------------------------------------
+                                  0.62   slack (MET)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _2937_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2937_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  3.30   data arrival time
+
+                  0.15    5.00    5.00   clock clk (rise edge)
+                          0.00    5.00   clock network delay (ideal)
+                         -0.25    4.75   clock uncertainty
+                          0.00    4.75   clock reconvergence pessimism
+                                  4.75 ^ _2937_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -0.83    3.92   library recovery time
+                                  3.92   data required time
+-----------------------------------------------------------------------------
+                                  3.92   data required time
+                                 -3.30   data arrival time
+-----------------------------------------------------------------------------
+                                  0.62   slack (MET)
+
+
+
+==================== HOLD: worst path ==============================
+Startpoint: _3352_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3352_/CLK (sky130_fd_sc_hd__dfrtp_1)
+     1    0.00    0.04    0.34    0.34 ^ _3352_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         u_rst.ff1 (net)
+                  0.04    0.00    0.34 ^ _3353_/D (sky130_fd_sc_hd__dfrtp_1)
+                                  0.34   data arrival time
+
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.25    0.25   clock uncertainty
+                          0.00    0.25   clock reconvergence pessimism
+                                  0.25 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -0.02    0.23   library hold time
+                                  0.23   data required time
+-----------------------------------------------------------------------------
+                                  0.23   data required time
+                                 -0.34   data arrival time
+-----------------------------------------------------------------------------
+                                  0.11   slack (MET)
+
+
+Startpoint: _3353_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _2933_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.15    0.00    0.00 ^ _3353_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   191    0.50    4.27    3.30    3.30 ^ _3353_/Q (sky130_fd_sc_hd__dfrtp_1)
+                                         rst_n_sync (net)
+                  4.27    0.00    3.30 ^ _2933_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  3.30   data arrival time
+
+                  0.15    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.25    0.25   clock uncertainty
+                          0.00    0.25   clock reconvergence pessimism
+                                  0.25 ^ _2933_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                          1.47    1.72   library removal time
+                                  1.72   data required time
+-----------------------------------------------------------------------------
+                                  1.72   data required time
+                                 -3.30   data arrival time
+-----------------------------------------------------------------------------
+                                  1.57   slack (MET)
+
+
+
+==================== DESIGN RULES (slew / cap / fanout) ============
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+_1504_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1507_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1510_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1514_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1517_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1520_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1524_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1527_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1530_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1534_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1537_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1540_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1543_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1547_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1550_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1553_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1557_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1560_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1563_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1567_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1570_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1573_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1576_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1580_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1583_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1586_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1591_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1594_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1597_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1601_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1604_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1607_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1610_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1614_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1617_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1620_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1624_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1627_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1630_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1634_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1637_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1640_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1643_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1647_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1650_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1653_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1657_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1660_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1663_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1667_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1670_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1673_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1676_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1680_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1683_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1686_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_1818_/A                                1.50    4.27   -2.77 (VIOLATED)
+_1819_/A                                1.50    4.27   -2.77 (VIOLATED)
+_1820_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2045_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2123_/B                                1.50    4.27   -2.77 (VIOLATED)
+_2134_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2139_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2142_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2145_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2179_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2205_/B                                1.50    4.27   -2.77 (VIOLATED)
+_2215_/B                                1.50    4.27   -2.77 (VIOLATED)
+_2224_/B                                1.50    4.27   -2.77 (VIOLATED)
+_2243_/B                                1.50    4.27   -2.77 (VIOLATED)
+_2256_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2261_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2283_/B                                1.50    4.27   -2.77 (VIOLATED)
+_2300_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2303_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2393_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2427_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2435_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2442_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2449_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2454_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2460_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2465_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2471_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2480_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2553_/B1                               1.50    4.27   -2.77 (VIOLATED)
+_2596_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2597_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2598_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2599_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2602_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2603_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2604_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2605_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2606_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2623_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2634_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2645_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2656_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2737_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2738_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2739_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2741_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2742_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2896_/A                                1.50    4.27   -2.77 (VIOLATED)
+_2933_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2934_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2935_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2936_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2937_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2938_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2939_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2940_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2982_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2983_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2984_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2985_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2986_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2987_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2988_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2989_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2990_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2991_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2992_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2993_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_2994_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3037_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3038_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3051_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3052_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3053_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3054_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3055_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3056_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3057_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3058_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3059_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3060_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3061_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3062_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3063_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3064_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3065_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3066_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3067_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3068_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3069_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3070_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3071_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3072_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3073_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3074_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3075_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3076_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3077_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3078_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3079_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3080_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3081_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3082_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3147_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3354_/SET_B                            1.50    4.27   -2.77 (VIOLATED)
+_3355_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3356_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3357_/SET_B                            1.50    4.27   -2.77 (VIOLATED)
+_3358_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3359_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3360_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3361_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3362_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3363_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3364_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3365_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3366_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3367_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3368_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3369_/SET_B                            1.50    4.27   -2.77 (VIOLATED)
+_3370_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3371_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3372_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3373_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3374_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3375_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3376_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3377_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3378_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3379_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3380_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3381_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3382_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3383_/RESET_B                          1.50    4.27   -2.77 (VIOLATED)
+_3353_/Q                                1.50    4.27   -2.76 (VIOLATED)
+_2348_/Y                                1.46    2.12   -0.66 (VIOLATED)
+_2359_/S                                1.50    2.12   -0.62 (VIOLATED)
+_2829_/C1                               1.50    2.12   -0.62 (VIOLATED)
+_2833_/B_N                              1.50    2.12   -0.62 (VIOLATED)
+_2836_/C1                               1.50    2.12   -0.62 (VIOLATED)
+_2840_/B_N                              1.50    2.12   -0.62 (VIOLATED)
+_2842_/C1                               1.50    2.12   -0.62 (VIOLATED)
+_2847_/B_N                              1.50    2.12   -0.62 (VIOLATED)
+_2849_/C1                               1.50    2.12   -0.62 (VIOLATED)
+_2853_/B_N                              1.50    2.12   -0.62 (VIOLATED)
+_2855_/C1                               1.50    2.12   -0.62 (VIOLATED)
+_2860_/B_N                              1.50    2.12   -0.62 (VIOLATED)
+_2862_/C1                               1.50    2.12   -0.62 (VIOLATED)
+_2866_/B_N                              1.50    2.12   -0.62 (VIOLATED)
+_2869_/C1                               1.50    2.12   -0.62 (VIOLATED)
+_2873_/B_N                              1.50    2.12   -0.62 (VIOLATED)
+_2171_/Y                                1.48    2.03   -0.54 (VIOLATED)
+_2172_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2173_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2188_/A2                               1.50    2.03   -0.53 (VIOLATED)
+_2193_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2194_/C                                1.50    2.03   -0.53 (VIOLATED)
+_2207_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2211_/A3                               1.50    2.03   -0.53 (VIOLATED)
+_2217_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2220_/A3                               1.50    2.03   -0.53 (VIOLATED)
+_2235_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2236_/C                                1.50    2.03   -0.53 (VIOLATED)
+_2258_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2263_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2264_/C                                1.50    2.03   -0.53 (VIOLATED)
+_2275_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2276_/C                                1.50    2.03   -0.53 (VIOLATED)
+_2300_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2303_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2388_/B                                1.50    2.03   -0.53 (VIOLATED)
+_2389_/B1                               1.50    2.03   -0.53 (VIOLATED)
+_2393_/C                                1.50    2.03   -0.53 (VIOLATED)
+_2394_/A3                               1.50    2.03   -0.53 (VIOLATED)
+_2877_/A                                1.50    2.03   -0.53 (VIOLATED)
+_2882_/A                                1.50    2.03   -0.53 (VIOLATED)
+_2886_/A                                1.50    2.03   -0.53 (VIOLATED)
+_2891_/A                                1.50    2.03   -0.53 (VIOLATED)
+_2895_/B1                               1.50    2.03   -0.53 (VIOLATED)
+_2899_/A                                1.50    2.03   -0.53 (VIOLATED)
+_2904_/A                                1.50    2.03   -0.53 (VIOLATED)
+_2186_/X                                1.50    1.71   -0.21 (VIOLATED)
+_1689_/B                                1.50    1.71   -0.21 (VIOLATED)
+_1691_/A1                               1.50    1.71   -0.21 (VIOLATED)
+_1692_/B                                1.50    1.71   -0.21 (VIOLATED)
+_1694_/A1                               1.50    1.71   -0.21 (VIOLATED)
+_1695_/B                                1.50    1.71   -0.21 (VIOLATED)
+_1697_/A1                               1.50    1.71   -0.21 (VIOLATED)
+_1698_/B                                1.50    1.71   -0.21 (VIOLATED)
+_1702_/A1                               1.50    1.71   -0.21 (VIOLATED)
+_1725_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1743_/C                                1.50    1.71   -0.21 (VIOLATED)
+_1748_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1750_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1752_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1754_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1757_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1759_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1761_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1763_/S                                1.50    1.71   -0.21 (VIOLATED)
+_1765_/S                                1.50    1.71   -0.21 (VIOLATED)
+_2188_/A3                               1.50    1.71   -0.21 (VIOLATED)
+_2192_/A1                               1.50    1.71   -0.21 (VIOLATED)
+_2196_/B1                               1.50    1.71   -0.21 (VIOLATED)
+_2303_/C                                1.50    1.71   -0.21 (VIOLATED)
+_2487_/S                                1.50    1.71   -0.21 (VIOLATED)
+_2494_/B1                               1.50    1.71   -0.21 (VIOLATED)
+_2503_/B                                1.50    1.71   -0.21 (VIOLATED)
+_2504_/A1                               1.50    1.71   -0.21 (VIOLATED)
+_2505_/B                                1.50    1.71   -0.21 (VIOLATED)
+_2508_/A1                               1.50    1.71   -0.21 (VIOLATED)
+_2510_/B                                1.50    1.71   -0.21 (VIOLATED)
+_2514_/B1                               1.50    1.71   -0.21 (VIOLATED)
+_2515_/A2                               1.50    1.71   -0.21 (VIOLATED)
+_2522_/C                                1.50    1.71   -0.21 (VIOLATED)
+_2539_/C                                1.50    1.71   -0.21 (VIOLATED)
+_2544_/S                                1.50    1.71   -0.21 (VIOLATED)
+_2547_/B                                1.50    1.71   -0.21 (VIOLATED)
+_2569_/S                                1.50    1.71   -0.21 (VIOLATED)
+_2571_/S                                1.50    1.71   -0.21 (VIOLATED)
+_2572_/S                                1.50    1.71   -0.21 (VIOLATED)
+_2480_/Y                                1.50    1.54   -0.04 (VIOLATED)
+_1691_/C1                               1.50    1.54   -0.04 (VIOLATED)
+_1694_/C1                               1.50    1.54   -0.04 (VIOLATED)
+_1697_/C1                               1.50    1.54   -0.04 (VIOLATED)
+_1702_/C1                               1.50    1.54   -0.04 (VIOLATED)
+_1726_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1728_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1730_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1732_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1735_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1737_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1739_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1741_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1745_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_1747_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1749_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1751_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1753_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1756_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1758_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1760_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1762_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1764_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1767_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1768_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1769_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1856_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_1859_/A                                1.50    1.54   -0.04 (VIOLATED)
+_1861_/A1                               1.50    1.54   -0.04 (VIOLATED)
+_1862_/A1                               1.50    1.54   -0.04 (VIOLATED)
+_2488_/A                                1.50    1.54   -0.04 (VIOLATED)
+_2496_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_2504_/C1                               1.50    1.54   -0.04 (VIOLATED)
+_2508_/C1                               1.50    1.54   -0.04 (VIOLATED)
+_2511_/A                                1.50    1.54   -0.04 (VIOLATED)
+_2516_/A                                1.50    1.54   -0.04 (VIOLATED)
+_2520_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_2537_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_2541_/B1                               1.50    1.54   -0.04 (VIOLATED)
+_2543_/A                                1.50    1.54   -0.04 (VIOLATED)
+_2546_/A                                1.50    1.54   -0.04 (VIOLATED)
+_2548_/A                                1.50    1.54   -0.04 (VIOLATED)
+_2584_/A                                1.50    1.54   -0.04 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+_3353_/Q                                 10    191   -181 (VIOLATED)
+_2480_/Y                                 10     42    -32 (VIOLATED)
+_2186_/X                                 10     39    -29 (VIOLATED)
+_2045_/Y                                 10     32    -22 (VIOLATED)
+_2212_/X                                 10     32    -22 (VIOLATED)
+_2412_/Y                                 10     32    -22 (VIOLATED)
+_2556_/Y                                 10     31    -21 (VIOLATED)
+_2171_/Y                                 10     29    -19 (VIOLATED)
+_2512_/Y                                 10     29    -19 (VIOLATED)
+_2302_/Y                                 10     25    -15 (VIOLATED)
+_2187_/Y                                 10     20    -10 (VIOLATED)
+_2205_/Y                                 10     19     -9 (VIOLATED)
+_2206_/Y                                 10     19     -9 (VIOLATED)
+_2973_/Q                                 10     18     -8 (VIOLATED)
+_2974_/Q                                 10     18     -8 (VIOLATED)
+_2975_/Q                                 10     18     -8 (VIOLATED)
+_2976_/Q                                 10     18     -8 (VIOLATED)
+_2977_/Q                                 10     18     -8 (VIOLATED)
+_2978_/Q                                 10     18     -8 (VIOLATED)
+_2196_/Y                                 10     17     -7 (VIOLATED)
+_2303_/Y                                 10     17     -7 (VIOLATED)
+_2979_/Q                                 10     17     -7 (VIOLATED)
+_2980_/Q                                 10     17     -7 (VIOLATED)
+_2192_/Y                                 10     16     -6 (VIOLATED)
+_2289_/Y                                 10     16     -6 (VIOLATED)
+_2320_/Y                                 10     16     -6 (VIOLATED)
+_2225_/Y                                 10     15     -5 (VIOLATED)
+_2243_/Y                                 10     15     -5 (VIOLATED)
+_2312_/X                                 10     15     -5 (VIOLATED)
+_2348_/Y                                 10     15     -5 (VIOLATED)
+_2402_/X                                 10     15     -5 (VIOLATED)
+_3002_/Q                                 10     15     -5 (VIOLATED)
+_3193_/Q                                 10     14     -4 (VIOLATED)
+_3152_/Q                                 10     13     -3 (VIOLATED)
+_3154_/Q                                 10     13     -3 (VIOLATED)
+_1622_/X                                 10     12     -2 (VIOLATED)
+_1722_/X                                 10     12     -2 (VIOLATED)
+_1811_/X                                 10     12     -2 (VIOLATED)
+_1922_/X                                 10     12     -2 (VIOLATED)
+_1991_/X                                 10     12     -2 (VIOLATED)
+_1999_/X                                 10     12     -2 (VIOLATED)
+_2022_/X                                 10     12     -2 (VIOLATED)
+_2262_/Y                                 10     12     -2 (VIOLATED)
+_2800_/X                                 10     12     -2 (VIOLATED)
+_2941_/Q                                 10     12     -2 (VIOLATED)
+_2942_/Q                                 10     12     -2 (VIOLATED)
+_3150_/Q                                 10     12     -2 (VIOLATED)
+_3151_/Q                                 10     12     -2 (VIOLATED)
+_3155_/Q                                 10     12     -2 (VIOLATED)
+_2168_/Y                                 10     11        (VIOLATED)
+_2244_/Y                                 10     11        (VIOLATED)
+_2279_/Y                                 10     11        (VIOLATED)
+_2334_/Y                                 10     11        (VIOLATED)
+_2943_/Q                                 10     11        (VIOLATED)
+_2945_/Q                                 10     11        (VIOLATED)
+_2968_/Q                                 10     11        (VIOLATED)
+_3211_/Q                                 10     11        (VIOLATED)
+_3212_/Q                                 10     11        (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+_3353_/Q                                0.17    0.50   -0.32 (VIOLATED)
+
+_2171_/Y                                0.05    0.07   -0.02 (VIOLATED)
+
+_2186_/X                                0.11    0.12   -0.02 (VIOLATED)
+
+_2348_/Y                                0.02    0.03   -0.01 (VIOLATED)
+
+
+==================== SUMMARY =======================================
+Setup  WNS =   -1.936 ns   TNS = -129.196 ns
+Hold   WNS =    0.114 ns   TNS =    0.000 ns
+TIMING VIOLATED - fix the worst paths listed above

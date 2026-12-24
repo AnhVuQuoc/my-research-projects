@@ -1,0 +1,10 @@
+==============================================================
+ tb_risc8_uart_irq : interrupt echo firmware (Vu Quoc Anh, SE203519)
+==============================================================
+Part 1: boot message and 3 single bytes
+  Part 1 done: 9 checks, 0 errors
+Part 2: 64 random bytes back to back, baud error -1% .. +1%
+  Part 2 done: 78 checks, 0 errors
+  CPU asleep 9476 of 10500 clocks (90.2%), 64 interrupts, 16.0 awake clocks per byte
+PASS: tb_risc8_uart_irq (Vu Quoc Anh, SE203519) 78 checks, 0 errors
+tb/tb_risc8_uart_irq.v:137: $finish called at 62469440 (1ps)

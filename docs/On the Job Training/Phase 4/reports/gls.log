@@ -1,0 +1,9 @@
+[82628000] uart_tx -> 0x4f 'O'
+[169433000] uart_tx -> 0x4b 'K'
+[256238000] uart_tx -> 0x21 '!'
+[343043000] uart_tx -> 0x0d '.'
+[429848000] uart_tx -> 0x0a '.'
+[599068000] uart_tx -> 0x41 'A'
+[772668000] uart_tx -> 0x7a 'z'
+TEST PASSED
+tb/tb_risc8_uart.v:176: $finish called at 781250000 (1ps)

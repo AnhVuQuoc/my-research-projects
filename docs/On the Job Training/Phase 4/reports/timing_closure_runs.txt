@@ -1,0 +1,13 @@
+Phase 4 timing closure runs, Vu Quoc Anh (SE203519). Clock 5.0 ns, values after routing.
+WNS / TNS at the worst RC corner of each process corner (max_*). Fmax = 1000 / (5 - WNS).
+run                                                tt WNS   tt TNS   ss WNS  ff WNS  Fmax tt  cells  die (um)
+Course reference (course CPU and UART)              0.713    0.000   -3.147   2.301    233.3   2093  178.64 x 189.36
+A    Phase 3 CPU, course UART, default flow        -0.136   -0.471   -4.736   1.716    194.7   2657  199.56 x 210.28
+A+G  A + RUN_POST_GRT_RESIZER_TIMING               -0.090   -0.184   -4.737   1.707    196.5   2661  199.56 x 210.28
+A+D  A + SYNTH_STRATEGY DELAY 1                     1.142    0.000   -2.229   2.443    259.2   3026  212.49 x 223.21
+A+DG A + DELAY 1 + post GRT resizer                 1.151    0.000   -2.243   2.455    259.8   3031  212.49 x 223.21
+C    early decode of register fields                0.277    0.000   -4.016   1.903    211.7   2691  201.16 x 211.88
+C+DG C + DELAY 1 + post GRT resizer                 0.741    0.000   -3.049   2.226    234.8   2942  210.41 x 221.12
+FA   C + new UART, irq live (Phase 3 irq rule)     -0.139   -0.251   -4.759   1.685    194.6   2911  206.62 x 217.34
+FB   FA + interrupt during stall / branch          -0.008   -0.008   -4.522   1.756    199.7   2901  207.46 x 218.18  (run folder not kept)
+FC   FB + early decode RETI, WFI, HLT (final)       0.188    0.000   -4.216   1.942    207.8   2898  208.02 x 218.74
